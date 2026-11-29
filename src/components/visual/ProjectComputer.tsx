@@ -23,6 +23,7 @@ export function ProjectComputer() {
   return (
     <figure className="project-computer">
       <div className="project-computer__scene" ref={ref} data-active={active ? 'true' : 'false'} aria-hidden="true">
+        <div className="project-computer__backlight" />
         <picture className="project-computer__art">
           <source srcSet="/images/work/workstation-render-sm.webp 640w, /images/work/workstation-render.webp 1200w" sizes="(max-width: 700px) 92vw, 470px" type="image/webp" />
           <img src="/images/work/workstation-render.webp" width="1200" height="800" alt="" loading="lazy" />

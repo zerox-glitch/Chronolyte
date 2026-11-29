@@ -42,7 +42,7 @@ html[data-motion='paused'] .project-computer__scene-art--one{opacity:1}html[data
 /* A feathered illustrative render gives the workstation depth without a surrounding card. */
 .project-computer{max-width:500px}
 .project-computer__scene{aspect-ratio:3 / 2;isolation:isolate}
-.project-computer__art{position:absolute;inset:0;display:block;overflow:hidden;mask-image:radial-gradient(ellipse 78% 76% at 50% 50%,#000 59%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 78% 76% at 50% 50%,#000 59%,transparent 100%)}
+.project-computer__art{position:absolute;inset:0;display:block;overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 89%,transparent);mask-composite:intersect;-webkit-mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 89%,transparent);-webkit-mask-composite:source-in}
 .project-computer__art img{display:block;width:100%;height:100%;object-fit:contain}
 .project-computer__ambient{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse at 76% 36%,#ff792830,transparent 30%),radial-gradient(ellipse at 29% 70%,#ed6b2720,transparent 37%);mask-image:radial-gradient(ellipse 78% 76% at 50% 50%,#000 59%,transparent 100%);animation:workstation-ambience 5s ease-in-out infinite;animation-play-state:paused}
 .project-computer__scene[data-active='true'] .project-computer__ambient{animation-play-state:running}
@@ -59,15 +59,22 @@ html[data-motion='paused'] .project-computer__ambient{animation:none!important}
 @media(prefers-reduced-motion:reduce){.project-computer__ambient{animation:none!important}}
 /* Light blooms follow the actual fans inside the illustrated tower. */
 .project-computer__fan-lights{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;overflow:hidden;clip-path:polygon(59% 25%,80% 25%,80% 64%,59% 64%)}
-.project-computer__fan{position:absolute;width:7%;height:13%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,transparent 14%,#ffb13d70 28%,#ff541b9c 43%,#ff501c35 61%,transparent 75%);filter:blur(2px);animation:fan-ember 4.8s ease-in-out infinite;animation-play-state:paused}
-.project-computer__fan::after{content:'';position:absolute;inset:-15%;border-radius:50%;background:radial-gradient(ellipse,transparent 17%,#9ce67a88 34%,#60b84844 48%,transparent 70%);animation:fan-green 8s ease-in-out infinite;animation-play-state:inherit}
+.project-computer__fan{position:absolute;width:7%;height:13%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,transparent 12%,#ffe39cbb 25%,#ff761eef 40%,#ff3d1688 57%,transparent 76%);filter:blur(1.2px) drop-shadow(0 0 5px #ff6b26);animation:fan-ember 4.8s ease-in-out infinite;animation-play-state:paused}
+.project-computer__fan::after{content:'';position:absolute;inset:-15%;border-radius:50%;background:radial-gradient(ellipse,transparent 17%,#b4ff87c9 34%,#70db5677 48%,transparent 70%);animation:fan-green 8s ease-in-out infinite;animation-play-state:inherit}
 .project-computer__fan--rear{left:62.35%;top:33.5%}
 .project-computer__fan--top{left:79%;top:32.8%;animation-delay:-1s}
 .project-computer__fan--middle{left:79%;top:45%;animation-delay:-2.2s}
 .project-computer__fan--bottom{left:79%;top:57%;animation-delay:-3.3s}
 .project-computer__scene[data-active='true'] .project-computer__fan{animation-play-state:running}
-@keyframes fan-ember{0%,100%{opacity:.28}45%{opacity:.95}70%{opacity:.5}}
-@keyframes fan-green{0%,15%,100%{opacity:0}40%{opacity:.65}60%{opacity:.15}80%{opacity:.5}}
+@keyframes fan-ember{0%,100%{opacity:.55}45%{opacity:1}70%{opacity:.72}}
+@keyframes fan-green{0%,15%,100%{opacity:0}40%{opacity:.9}60%{opacity:.15}80%{opacity:.5}}
 html[data-motion='paused'] .project-computer__fan,html[data-motion='paused'] .project-computer__fan::after{animation:none!important}
 html[data-motion='paused'] .project-computer__fan{opacity:.35}html[data-motion='paused'] .project-computer__fan::after{opacity:0}
 @media(prefers-reduced-motion:reduce){.project-computer__fan,.project-computer__fan::after{animation:none!important}.project-computer__fan{opacity:.35}.project-computer__fan::after{opacity:0}}
+
+/* Warm moving light spills beyond the softened render into the page. */
+.project-computer__backlight{position:absolute;inset:-8% -5%;pointer-events:none;background:radial-gradient(ellipse at 75% 38%,#ff8b3e70,transparent 42%),radial-gradient(ellipse at 26% 62%,#ffb87555,transparent 45%);filter:blur(20px);animation:workstation-backlight 7s ease-in-out infinite;animation-play-state:paused}
+.project-computer__scene[data-active='true'] .project-computer__backlight{animation-play-state:running}
+@keyframes workstation-backlight{0%,100%{opacity:.48;transform:scale(.96)}50%{opacity:.95;transform:scale(1.03)}}
+html[data-motion='paused'] .project-computer__backlight{animation:none!important;opacity:.55}
+@media(prefers-reduced-motion:reduce){.project-computer__backlight{animation:none!important;opacity:.55}}
