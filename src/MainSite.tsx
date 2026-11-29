@@ -16,12 +16,13 @@ import {
   Layers,
   Zap,
 } from 'lucide-react';
+import { ProjectComputer } from './components/visual/ProjectComputer';
 import { LeadCaptureForm } from './components/LeadCaptureForm';
 import { FeaturedBlogs } from './components/FeaturedBlogs';
 import { CtaBand, EditorialPage, SectionHead, Sheet } from './components/editorial/EditorialPage';
 import { LuminousField } from './components/editorial/LuminousField';
 import './styles/home-immersive.css';
-import { ConceptScreen, WebsiteCapture, WorkPlate, HomeHeroCard } from './components/visual/WorkVisual';
+import { ConceptScreen, WebsiteCapture, HomeHeroCard } from './components/visual/WorkVisual';
 import { MotionSwitch } from './components/editorial/MotionPreferences';
 import { CONTACT_PHONE_TEL, CONTACT_PHONE_DISPLAY } from './constants/siteContact.js';
 
@@ -316,7 +317,7 @@ function ProjectPlanner({ badge }: { badge: string }) {
             </li>
           ))}
         </ul>
-        <div className="work-inline"><WorkPlate variant="services" /></div>
+        <ProjectComputer />
       </div>
       <LeadCaptureForm eyebrow={badge} />
     </Sheet>
@@ -415,7 +416,7 @@ function ProcessSection({ content }: { content: HomePageContent['process'] }) {
       <ol className="process-track">
         {(content.steps.length ? content.steps : defaultSteps).map((s) => (
           <li key={s.step}>
-            <div className="price-visual"><ConceptScreen type={s.step === '01' ? 'website' : s.step === '02' ? 'dashboard' : 'store'} compact /></div>
+            <div className="price-visual"><ConceptScreen type={s.step === '01' ? 'website' : s.step === '02' ? 'dashboard' : s.step === '03' ? 'store' : 'automation'} compact /></div>
             <div className="process-marker">
               <span>Step {s.step}</span>
               <ArrowRight size={17} />
