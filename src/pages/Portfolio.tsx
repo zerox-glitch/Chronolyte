@@ -354,7 +354,7 @@ export function Portfolio() {
                       <div style={{ position: 'absolute', left: 10, top: 10, display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
                         <span className="ed-chip" style={{ background: 'var(--canvas)' }}>{projectTypeLabel(project.project_type)}</span>
                         {project.portfolio_kind !== 'client' && (
-                          <span className="ed-chip" style={{ background: 'var(--canvas)' }}>{project.portfolio_kind === 'personal' ? 'Personal project · illustrative UI' : 'Concept · illustrative UI'}</span>
+                          <span className="ed-chip" style={{ background: 'var(--canvas)' }}>{project.portfolio_kind === 'personal' ? 'Personal project · illustrative art' : 'Concept · illustrative art'}</span>
                         )}
                       </div>
                     </div>

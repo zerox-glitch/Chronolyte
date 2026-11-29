@@ -1,4 +1,4 @@
-import '../styles/work-visuals.css';
+import { ConceptScreen } from '../components/visual/WorkVisual';
 import { useState, useEffect, type ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -172,7 +172,7 @@ export function About() {
               title={<>Born from a vision to <em>bend time</em></>}
             />
             <div className="ed-copy" style={{ display: 'grid', gap: '1rem', marginTop: '1.4rem' }}>
-              <figure style={{ margin: '0 0 2rem' }}><img className="studio-desk" src="/images/work/studio-desk.webp" srcSet="/images/work/studio-desk-sm.webp 640w, /images/work/studio-desk.webp 1200w" sizes="(max-width: 700px) 90vw, 600px" width="1200" height="800" loading="lazy" alt="Illustrative studio desk with wireframes, notebook and drawing tools"/><figcaption className="studio-desk-caption">Illustrative studio still life · founder photo not supplied</figcaption></figure>
+              <figure style={{ margin: '0 0 2rem' }}><ConceptScreen type="website"/><figcaption className="studio-desk-caption">Studio design study · illustrative</figcaption></figure>
               {content.story.paragraphs.map((paragraph, idx) => (
                 <p key={idx} style={{ margin: 0, fontSize: '1.02rem' }}>{paragraph}</p>
               ))}

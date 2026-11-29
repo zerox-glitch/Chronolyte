@@ -319,7 +319,7 @@ export function Services() {
               </button>
             </div>
 
-            <figure className="category-work"><ConceptScreen type={categoryIndex === 0 ? 'website' : categoryIndex === 2 ? 'automation' : 'dashboard'} compact /><figcaption className="service-visual__caption">Illustrative interface study · not client work</figcaption></figure>
+            <figure className="category-work"><ConceptScreen type={categoryIndex === 0 ? 'website' : categoryIndex === 2 ? 'automation' : 'dashboard'} compact /><figcaption className="service-visual__caption">Illustrative design study · not client work</figcaption></figure>
             <AnimatePresence initial={false}>
               {isOpen && (
                 <motion.div

@@ -1,5 +1,5 @@
 import { ReadingLayout } from '../components/editorial/ReadingLayout';
-import { StudioCover } from '../components/editorial/StudioCover';
+import { GuideFireCover } from '../components/visual/FireArtwork';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, Clock3, Eye } from 'lucide-react';
@@ -212,7 +212,7 @@ export function BlogPost() {
               </header>
 
               {blog.featured_image && (
-                <figure className="article-cover"><StudioCover src={blog.featured_image} alt={blog.featured_image_alt} title={blog.title} eager /></figure>
+                <figure className="article-cover"><GuideFireCover title={blog.title} /></figure>
               )}
               </div>
 
@@ -277,7 +277,7 @@ export function BlogPost() {
                 {relatedBlogs.map((related) => (
                   <Link key={related.id} to={`/blog/${related.slug}`} className="ed-card" style={{ padding: 0, overflow: 'hidden', textDecoration: 'none' }}>
                     <div style={{ position: 'relative', aspectRatio: '16 / 9', overflow: 'hidden', background: 'var(--alloy)', borderBottom: '1px solid var(--line)' }}>
-                      <StudioCover src={related.featured_image} alt={related.featured_image_alt} title={related.title} />
+                      <GuideFireCover title={related.title} />
                     </div>
                     <div style={{ padding: 'clamp(14px, 2vw, 20px)' }}>
                       <span style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--accent-ink)' }}>{related.category}</span>

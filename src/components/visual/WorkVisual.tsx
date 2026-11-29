@@ -1,19 +1,26 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { FireArtwork } from './FireArtwork';
 import '../../styles/work-visuals.css';
 
-/** Product illustrations are explicitly marked as concepts; they are not client screenshots. */
+/** Editorial concept art, never presented as delivered client work. */
 export function ConceptScreen({ type = 'dashboard', compact = false }: { type?: 'dashboard' | 'store' | 'website' | 'automation'; compact?: boolean }) {
-  const title = type === 'store' ? 'Storefront' : type === 'website' ? 'Website' : type === 'automation' ? 'Workflow' : 'Workspace';
-  return <div className={`concept-screen concept-screen--${type} ${compact ? 'concept-screen--compact' : ''}`} aria-label={`Illustrative ${title.toLowerCase()} interface concept`} role="img">
-    <div className="concept-screen__top"><span className="concept-screen__dots"><i/><i/><i/></span><span>DESIGN STUDY / {title.toUpperCase()}</span><span>✳</span></div>
-    <div className="concept-screen__body">
-      <div className="concept-screen__nav"><b>✳</b><i/><i/><i/><i/></div>
-      <div className="concept-screen__content"><div className="concept-screen__heading"><div><small>CONCEPT INTERFACE</small><strong>{type === 'store' ? 'A better way to shop.' : type === 'website' ? 'Made for the way you work.' : type === 'automation' ? 'A clearer workflow.' : 'Everything in its place.'}</strong></div><span>↗</span></div>
-        {type === 'automation' ? <div className="concept-flow"><span>Enquiry</span><i>→</i><span>Review</span><i>→</i><span>Follow-up</span></div> : <div className="concept-screen__grid"><div className="concept-screen__main"><i/><i/><i/><div className="concept-screen__chart"><span/><span/><span/><span/><span/><span/><span/></div></div><div className="concept-screen__side"><b>01 / 03</b><i/><i/><i/><span>↗</span></div></div>}
-      </div>
-    </div>
+  const content = {
+    dashboard: { kicker: 'PRODUCT / CONCEPT', title: <>Big ideas.<br /><em>Built to move.</em></>, detail: 'Digital products with purpose.' },
+    store: { kicker: 'COMMERCE / CONCEPT', title: <>Make every<br /><em>moment matter.</em></>, detail: 'Thoughtful experiences for customers.' },
+    website: { kicker: 'WEB DESIGN / CONCEPT', title: <>Made to be<br /><em>remembered.</em></>, detail: 'A clearer, more compelling web presence.' },
+    automation: { kicker: 'AUTOMATION / CONCEPT', title: <>Make room<br /><em>for more.</em></>, detail: 'Smarter flows, designed around people.' },
+  }[type];
+  return <div className={`concept-screen concept-screen--fire ${compact ? 'concept-screen--compact' : ''}`}>
+    <FireArtwork variant={type}/>
+    <div className="concept-screen__fire-top"><span>✳ CHRONOLYTE</span><span>{content.kicker}</span></div>
+    <div className="concept-screen__fire-copy"><strong>{content.title}</strong><p>{content.detail}</p></div>
+    <div className="concept-screen__fire-bottom"><span>AN ILLUSTRATIVE DESIGN STUDY</span><span>↗</span></div>
   </div>;
+}
+
+export function HomeHeroCard() {
+  return <div className="hero-fire-card"><FireArtwork variant="hero"/><div className="hero-fire-card__top"><span>✳ CHRONOLYTE / DIGITAL STUDIO</span><span>DESIGN STUDY — 01</span></div><div className="hero-fire-card__copy"><span>FOR WHAT COMES NEXT</span><strong>YOUR NEXT<br/><em>BIG IDEA.</em></strong><p>Thoughtfully designed. Built to move.</p></div><div className="hero-fire-card__bottom"><span>DESIGN&nbsp; / &nbsp;DEVELOPMENT&nbsp; / &nbsp;AI</span><span>✳</span></div></div>;
 }
 
 export function WebsiteCapture({ variant = 'home', eager = false }: { variant?: 'home' | 'services'; eager?: boolean }) {
@@ -22,7 +29,7 @@ export function WebsiteCapture({ variant = 'home', eager = false }: { variant?: 
 }
 
 export function WorkPlate({ variant = 'home' }: { variant?: 'home' | 'services' }) {
-  return <figure className="work-example"><WebsiteCapture variant={variant}/><figcaption><span>CHRONOLYTE / OUR OWN SITE</span><Link to="/portfolio">Explore the work ↗</Link></figcaption></figure>;
+  return <figure className="work-example"><ConceptScreen type={variant === 'services' ? 'automation' : 'website'}/><figcaption><span>ILLUSTRATIVE STUDIO DESIGN</span><Link to="/portfolio">Explore the work ↗</Link></figcaption></figure>;
 }
 
 export function WorkflowVisual() {

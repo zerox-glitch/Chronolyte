@@ -1,4 +1,4 @@
-import { StudioCover } from './editorial/StudioCover';
+import { GuideFireCover } from './visual/FireArtwork';
 import { useEffect, useState } from 'react';
 import { ArrowRight, Clock3 } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -67,7 +67,7 @@ export function FeaturedBlogs({ limit = 3 }: FeaturedBlogsProps) {
               style={{ padding: 0, overflow: 'hidden', textDecoration: 'none' }}
             >
               <div style={{ position: 'relative', aspectRatio: '16 / 9', overflow: 'hidden', background: 'var(--alloy)', borderBottom: '1px solid var(--line)' }}>
-                <StudioCover src={blog.featured_image} alt={blog.featured_image_alt} title={blog.title} />
+                <GuideFireCover title={blog.title} />
                   <span className="ed-chip" style={{ position: 'absolute', left: 12, top: 12, background: 'var(--canvas)' }}>
                   {blog.category}
                 </span>

@@ -6,7 +6,8 @@ import '../../styles/site-motion.css';
 import { ArrowUpRight } from 'lucide-react';
 import { SiteNavigation } from '../SiteNavigation';
 import { Footer } from '../Footer';
-import { StudioArtwork, ClosingDrawing, type StudyKind } from './StudioArtwork';
+import { FirePlate } from '../visual/FireArtwork';
+import { ClosingDrawing, type StudyKind } from './StudioArtwork';
 
 export type SheetTone = 'paper' | 'white' | 'graphite' | 'fog' | 'alloy' | 'ink' | 'silver';
 
@@ -103,7 +104,7 @@ export function PageHero({
           {actions && <div className="ed-btn-row ed-hero__actions">{actions}</div>}
           {children}
         </div>
-        {visual || <StudioArtwork kind={study} />}
+        {visual || <FirePlate kind={study} />}
       </div>
       {meta && <div className="ed-hero__meta">{meta}</div>}
     </Sheet>
