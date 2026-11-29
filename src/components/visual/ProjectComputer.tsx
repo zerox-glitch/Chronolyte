@@ -20,6 +20,7 @@ export function ProjectComputer() {
   // Project the live HTML display onto the angled monitor in the illustration.
   const screenWidth = sceneWidth * (645 / 1536);
   const perspective = screenWidth ? `matrix3d(1.2645, 0.0843, 0, ${0.2645 / screenWidth}, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)` : undefined;
+  const lightPath = 'M 55 39 C 245 24 680 31 906 38 C 972 41 982 101 979 168 L 973 502 C 972 588 935 620 850 626 C 650 634 296 633 146 627 C 73 624 36 591 32 523 L 24 174 C 21 96 26 52 55 39 Z';
   return (
     <figure className="project-computer">
       <div className="project-computer__scene" ref={ref} data-active={active ? 'true' : 'false'} aria-hidden="true">
@@ -51,7 +52,11 @@ export function ProjectComputer() {
                 <span className="project-computer__intro-progress" />
               </div>
             </div>
-
+        <svg className="project-computer__light-trace" viewBox="0 0 1000 667" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path className="project-computer__trace-guide" d={lightPath} pathLength="100" vectorEffect="non-scaling-stroke" />
+          <path className="project-computer__trace-glow" d={lightPath} pathLength="100" vectorEffect="non-scaling-stroke" />
+          <path className="project-computer__trace-core" d={lightPath} pathLength="100" vectorEffect="non-scaling-stroke" />
+        </svg>
       </div>
       <figcaption><span>FROM IDEA TO LAUNCH</span><span>Illustrative concept / Chronolyte</span></figcaption>
       <span className="sr-only">An illustrative gaming workstation scrolls through ideas, design and launch, with an animated Chronolyte opening between sequences.</span>

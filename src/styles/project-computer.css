@@ -57,3 +57,13 @@ html[data-motion='paused'] .project-computer__scene-art--one{opacity:1}html[data
 @keyframes workstation-ambience{0%,100%{opacity:.55}50%{opacity:1}}
 html[data-motion='paused'] .project-computer__ambient{animation:none!important}
 @media(prefers-reduced-motion:reduce){.project-computer__ambient{animation:none!important}}
+/* A wandering glint invites attention without turning the workstation into a box. */
+.project-computer__light-trace{position:absolute;inset:-2%;width:104%;height:104%;overflow:visible;z-index:4;pointer-events:none;fill:none}
+.project-computer__trace-guide{stroke:#e76a36;stroke-width:1;stroke-dasharray:1 4;opacity:.25}
+.project-computer__trace-glow,.project-computer__trace-core{stroke-linecap:round;stroke-dasharray:7 93;animation:workstation-trace 7s linear infinite;animation-play-state:paused}
+.project-computer__trace-glow{stroke:#ff743b;stroke-width:4;opacity:.8;filter:drop-shadow(0 0 5px #ff622c) drop-shadow(0 0 9px #ff803f)}
+.project-computer__trace-core{stroke:#fff1d8;stroke-width:1.6;opacity:.95}
+.project-computer__scene[data-active='true'] :is(.project-computer__trace-glow,.project-computer__trace-core){animation-play-state:running}
+@keyframes workstation-trace{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+html[data-motion='paused'] :is(.project-computer__trace-glow,.project-computer__trace-core){animation:none!important;opacity:.22}
+@media(prefers-reduced-motion:reduce){.project-computer__trace-glow,.project-computer__trace-core{animation:none!important;opacity:.22}}
