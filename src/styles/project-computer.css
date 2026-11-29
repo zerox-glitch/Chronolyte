@@ -98,3 +98,5 @@ html[data-motion='paused'] .project-computer__matrix-side span{animation:none!im
 @keyframes peripheral-pulse{0%,100%{opacity:.25}50%{opacity:1}}
 html[data-motion='paused'] .project-computer__peripheral-lights i{animation:none!important}
 @media(prefers-reduced-motion:reduce){.project-computer__peripheral-lights i{animation:none!important}}
+/* Enlarge the whole scene together so the screen projection and lights stay aligned. */
+.project-computer{width:106%;max-width:550px;margin-left:-3%}
