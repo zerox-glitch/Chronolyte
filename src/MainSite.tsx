@@ -17,6 +17,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { ProjectComputer } from './components/visual/ProjectComputer';
+import { useActiveArt } from './components/visual/FireArtwork';
 import { LeadCaptureForm } from './components/LeadCaptureForm';
 import { FeaturedBlogs } from './components/FeaturedBlogs';
 import { CtaBand, EditorialPage, SectionHead, Sheet } from './components/editorial/EditorialPage';
@@ -234,17 +235,33 @@ const defaultHomeContent: HomePageContent = {
 
 function Hero({ content }: { content: HomePageContent['hero'] }) {
   const [intro, ...note] = content.subheadline.split('\n');
+  const { ref, active } = useActiveArt();
+  const [headlineIndex, setHeadlineIndex] = useState(0);
+  const [interacting, setInteracting] = useState(false);
+  const headlines = [
+    [content.headline_1, content.headline_2],
+    ['Websites\nthat', 'come alive.'],
+    ['Smarter AI &\nautomation', 'that works.'],
+    ['Your SaaS\nidea.', 'built to launch.'],
+    ['Web & mobile\napps.', 'made to move.'],
+    ['Your vision.\nOur expertise.', 'let’s build it.'],
+  ];
+  useEffect(() => {
+    if (!active || interacting) return;
+    const timer = window.setInterval(() => setHeadlineIndex(index => (index + 1) % 6), 5000);
+    return () => window.clearInterval(timer);
+  }, [active, interacting]);
   return (
     <section className="studio-hero" aria-labelledby="home-title">
       <LuminousField />
       <div className="studio-hero__inner">
-        <div className="studio-hero__copy">
+        <div className="studio-hero__copy" ref={ref} onMouseEnter={() => setInteracting(true)} onMouseLeave={() => setInteracting(false)} onFocusCapture={() => setInteracting(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false); }}>
           <p className="studio-eyebrow">
             <span className="signal-rule" />
             Chronolyte / Independent digital studio
           </p>
-          <h1 id="home-title" className="studio-headline">
-            <span>{content.headline_1}</span> <em>{content.headline_2}</em>
+          <h1 id="home-title" className="studio-headline" aria-label={`${content.headline_1} ${content.headline_2}. Websites, mobile and web apps, SaaS, AI and automation built around your vision.`}>
+            <span className="studio-headline__visual" aria-hidden="true"><span key={headlineIndex} className={`studio-headline__message ${headlineIndex ? 'studio-headline__message--alternate' : ''}`}><span>{headlines[headlineIndex][0]}</span><em>{headlines[headlineIndex][1]}</em></span></span>
           </h1>
           <p className="studio-intro">{intro}</p>
           <div className="ed-btn-row studio-hero__actions">
