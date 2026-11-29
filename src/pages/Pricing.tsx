@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { ConceptScreen } from '../components/visual/WorkVisual';
 import { ProjectIntakeForm } from '../components/ProjectIntakeForm';
 import { CheckCircle2, ChevronDown, Clock, Shield, CreditCard, HeartHandshake, ArrowRight } from 'lucide-react';
 import { CtaBand, PageHero, SectionHead, Sheet } from '../components/editorial/EditorialPage';
@@ -40,6 +41,7 @@ function PricingCard({ tier, isPopular = false, onStartProject }: PricingCardPro
       className="ed-card h-full"
       style={isMostPopular ? { borderColor: 'var(--accent-ink)', borderWidth: 2, boxShadow: 'inset 0 3px var(--signal)' } : undefined}
     >
+      <div className="price-visual"><ConceptScreen type={/commerce|store/i.test(tier.name) ? 'store' : /saas|app|developer/i.test(tier.name) ? 'dashboard' : 'website'} compact /><p className="service-visual__caption">Illustrative concept</p></div>
       {isMostPopular && (
         <span className="ed-chip" style={{ alignSelf: 'flex-start', marginBottom: '0.7rem', background: 'var(--accent-ink)', borderColor: 'var(--accent-ink)', color: 'var(--white)' }}>
           Most popular
@@ -274,6 +276,7 @@ export function Pricing() {
         <div className="grid gap-4 md:grid-cols-3">
           {[['01', 'Choose a package', 'Review the current prices and features above.'], ['02', 'Agree on scope', 'Confirm pages, integrations, timeline and a written final quote.'], ['03', 'Launch and hand over', 'Review, approve and receive your agreed deliverables.']].map(([step, title, description]) => (
             <article key={step} className="ed-card h-full">
+              <div className="price-visual"><ConceptScreen type={step === '01' ? 'website' : step === '02' ? 'dashboard' : 'store'} compact /></div>
               <span className="ed-card__num">{step}</span>
               <h3 className="ed-card__title">{title}</h3>
               <p className="ed-card__body">{description}</p>

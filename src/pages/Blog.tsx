@@ -3,6 +3,7 @@ import { StudioCover } from '../components/editorial/StudioCover';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, Clock3, Eye } from 'lucide-react';
+import { GuideVisual } from '../components/visual/WorkVisual';
 import { NotFound } from './NotFound';
 import { InnerAmbient, Sheet } from '../components/editorial/EditorialPage';
 import { BlogRecord, formatBlogDate, normalizeBlog } from '../utils/blog';
@@ -217,6 +218,7 @@ export function BlogPost() {
 
               <ReadingLayout docKey={blog.slug}>
                 <div className="ed-prose">
+                <GuideVisual slug={blog.slug} />
                 {blog.content ? (
                   <div dangerouslySetInnerHTML={{ __html: blog.content }} />
                 ) : (

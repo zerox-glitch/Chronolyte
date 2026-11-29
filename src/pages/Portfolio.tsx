@@ -1,3 +1,4 @@
+import { ConceptScreen, QrWhoVisual } from '../components/visual/WorkVisual';
 import { StudioCover } from '../components/editorial/StudioCover';
 import { useDialogFocus } from '../components/useDialogFocus';
 import { useEffect, useState } from 'react';
@@ -264,7 +265,6 @@ export function Portfolio() {
   const filteredProjects = activeFilter === 'all'
     ? projects
     : projects.filter((project) => project.project_type === activeFilter);
-  const coverProject = projects.find(p => p.featured_image.startsWith('/images/')) || projects[0];
   const selectedProject = projects.find((project) => String(project.id) === String(selectedVideoProject));
   const selectedVideoUrl = selectedProject?.video_url || selectedProject?.videos.find((video) => video.is_primary)?.video_url || selectedProject?.videos[0]?.video_url || '';
 
@@ -272,10 +272,6 @@ export function Portfolio() {
     <>
       <PageHero
         study="gyroscope"
-        visual={coverProject && <figure className="work-plate"><a href="#work-index" aria-label="Explore the portfolio">
-          <div className="work-plate__image"><StudioCover src={coverProject.featured_image} title={coverProject.title} label="Project index" eager /></div>
-          <figcaption className="study-caption"><span><b>{coverProject.portfolio_kind === 'concept' ? 'Concept project' : coverProject.portfolio_kind === 'personal' ? 'Personal project' : 'Client work'}</b><span className="caption-slash">/</span>{coverProject.title}</span><ArrowUpRight size={15} /></figcaption>
-        </a></figure>}
         eyebrow="Selected work & experiments"
         title={<>Built with <em>curiosity.</em></>}
         lede="QRWho is a product we built. The other clearly marked concept projects show how we approach thoughtful, useful digital experiences."
@@ -294,6 +290,7 @@ export function Portfolio() {
         }
       />
 
+      <Sheet tone="graphite"><p className="ed-rubric">PRODUCT SPOTLIGHT / PERSONAL WORK</p><h2 className="ed-title">Meet <em>QRWho.</em></h2><p className="ed-lede">A browser-based tool for creating artistic QR codes.</p><div style={{ marginTop: '2rem' }}><QrWhoVisual /></div></Sheet>
       <Sheet tone="paper" id="work-index">
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', marginBottom: 'clamp(18px, 2.4vw, 28px)' }}>
           <div>
@@ -341,7 +338,7 @@ export function Portfolio() {
                     style={{ padding: 0, overflow: 'hidden' }}
                   >
                     <div style={{ position: 'relative', aspectRatio: '16 / 10', overflow: 'hidden', background: 'var(--alloy)', borderBottom: '1px solid var(--line)' }}>
-                      <StudioCover src={project.featured_image} alt={`${project.title} project preview`} title={project.title} label="Project index" />
+                      {project.title.toLowerCase() === 'qrwho' ? <ConceptScreen type="website" /> : project.portfolio_kind === 'concept' ? <ConceptScreen type={project.project_type === 'saas' ? 'dashboard' : project.project_type === 'automation' ? 'automation' : project.title.includes('Verdant') ? 'store' : 'website'} /> : <StudioCover src={project.featured_image} alt={`${project.title} project preview`} title={project.title} label="Project index" />}
                       {videoUrl && (
                         <button
                           type="button"
@@ -357,7 +354,7 @@ export function Portfolio() {
                       <div style={{ position: 'absolute', left: 10, top: 10, display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
                         <span className="ed-chip" style={{ background: 'var(--canvas)' }}>{projectTypeLabel(project.project_type)}</span>
                         {project.portfolio_kind !== 'client' && (
-                          <span className="ed-chip" style={{ background: 'var(--canvas)' }}>{project.portfolio_kind === 'personal' ? 'Personal project' : 'Concept project'}</span>
+                          <span className="ed-chip" style={{ background: 'var(--canvas)' }}>{project.portfolio_kind === 'personal' ? 'Personal project · illustrative UI' : 'Concept · illustrative UI'}</span>
                         )}
                       </div>
                     </div>

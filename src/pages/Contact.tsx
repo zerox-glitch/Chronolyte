@@ -1,3 +1,4 @@
+import { WorkPlate } from '../components/visual/WorkVisual';
 import { SERVICE_GROUPS } from '../data/serviceOptions';
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
@@ -281,6 +282,7 @@ export function Contact() {
               title={<>Tell us about <em>the project</em></>}
               lede={pageContent.form.description}
             />
+            <div className="work-inline"><WorkPlate variant="services" /></div>
             <div style={{ display: 'grid', gap: '0.55rem', marginTop: '1.4rem', fontSize: '0.88rem', color: 'var(--copy)' }}>
               <a href={`mailto:hello@chronolyteai.site`} className="ed-link" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}><Mail className="h-4 w-4" /> hello@chronolyteai.site</a>
               <a href={CONTACT_PHONE_TEL} className="ed-link" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}><Phone className="h-4 w-4" /> {CONTACT_PHONE_DISPLAY}</a>

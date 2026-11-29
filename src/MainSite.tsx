@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -21,7 +21,8 @@ import { FeaturedBlogs } from './components/FeaturedBlogs';
 import { CtaBand, EditorialPage, SectionHead, Sheet } from './components/editorial/EditorialPage';
 import { LuminousField } from './components/editorial/LuminousField';
 import './styles/home-immersive.css';
-import { MotionSwitch } from './components/editorial/MotionPreferences';
+import { ConceptScreen, WebsiteCapture, WorkPlate } from './components/visual/WorkVisual';
+import { MotionSwitch, useMotionPaused } from './components/editorial/MotionPreferences';
 import { CONTACT_PHONE_TEL, CONTACT_PHONE_DISPLAY } from './constants/siteContact.js';
 
 interface HomePageContent {
@@ -232,6 +233,19 @@ const defaultHomeContent: HomePageContent = {
 
 function Hero({ content }: { content: HomePageContent['hero'] }) {
   const [intro, ...note] = content.subheadline.split('\n');
+  const artwork = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  const [tabVisible, setTabVisible] = useState(() => !document.hidden);
+  const motionPaused = useMotionPaused();
+  useEffect(() => {
+    const node = artwork.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(node);
+    const change = () => setTabVisible(!document.hidden);
+    document.addEventListener('visibilitychange', change);
+    return () => { observer.disconnect(); document.removeEventListener('visibilitychange', change); };
+  }, []);
   return (
     <section className="studio-hero" aria-labelledby="home-title">
       <LuminousField />
@@ -262,7 +276,7 @@ function Hero({ content }: { content: HomePageContent['hero'] }) {
             </p>
           )}
         </div>
-        <div className="hero-signature" aria-hidden="true"><span>INDEPENDENT DIGITAL STUDIO</span><strong>IDEAS<br/><em>IN MOTION</em><i>✳</i></strong><span>STRATEGY / DESIGN / DEVELOPMENT</span></div>
+        <div ref={artwork} className="home-work-hero" data-animate={visible && tabVisible && !motionPaused ? 'true' : 'false'}><WebsiteCapture eager /><ConceptScreen type="dashboard" compact /><p>OUR WEBSITE / LIVE BUILD　 ·　DASHBOARD / CONCEPT STUDY</p></div>
       </div>
     </section>
   );
@@ -315,6 +329,7 @@ function ProjectPlanner({ badge }: { badge: string }) {
             </li>
           ))}
         </ul>
+        <div className="work-inline"><WorkPlate variant="services" /></div>
       </div>
       <LeadCaptureForm eyebrow={badge} />
     </Sheet>
@@ -413,6 +428,7 @@ function ProcessSection({ content }: { content: HomePageContent['process'] }) {
       <ol className="process-track">
         {(content.steps.length ? content.steps : defaultSteps).map((s) => (
           <li key={s.step}>
+            <div className="price-visual"><ConceptScreen type={s.step === '01' ? 'website' : s.step === '02' ? 'dashboard' : 'store'} compact /></div>
             <div className="process-marker">
               <span>Step {s.step}</span>
               <ArrowRight size={17} />
@@ -521,6 +537,7 @@ export function MainSite() {
           ),
         }}
       />
+      <Sheet tone="paper"><SectionHead rubric="Selected work" number="STUDIO / 01" title={<>A closer look <em>at the work.</em></>} lede="A live studio site and illustrative interface studies—clearly labelled, always." /><div className="work-showcase-grid"><figure><WebsiteCapture variant="home"/><figcaption>Chronolyte <span>Our studio website</span></figcaption></figure><figure><ConceptScreen type="dashboard"/><figcaption>Dashboard <span>Concept interface study</span></figcaption></figure><figure><ConceptScreen type="store"/><figcaption>Storefront <span>Concept interface study</span></figcaption></figure></div></Sheet>
       <ProcessSection content={homeContent.process} />
       <IndustriesSection content={homeContent.industries} />
       <Sheet tone="white">
