@@ -1,0 +1,11 @@
+.install-app{position:fixed;z-index:80;left:clamp(12px,2vw,24px);bottom:max(12px,env(safe-area-inset-bottom));width:min(340px,calc(100vw - 24px));background:#191d1a;color:#fff7ed;border:1px solid #ed7846;box-shadow:0 12px 36px #0004;padding:14px 42px 14px 16px;font-family:var(--sans);border-radius:5px}
+.install-app__close{position:absolute;right:8px;top:8px;width:30px;height:30px;display:grid;place-items:center;color:#fff;background:transparent;border:0;cursor:pointer}
+.install-app__trigger{display:flex;align-items:center;gap:9px;background:none;border:0;color:#fff7ed;font:700 13px/1.35 var(--sans);cursor:pointer;text-align:left;padding:0}
+.install-app__trigger svg{color:#ff7944;flex:none}.install-app__content strong{font-size:15px}.install-app__content p{font-size:13px;line-height:1.5;margin:6px 0 10px;color:#e9ded3}.install-app__content .install-app__help{margin-bottom:0}.install-app__action{display:inline-flex;align-items:center;gap:7px;background:#ff602a;border:0;color:#171b18;padding:9px 12px;font:700 13px var(--sans);cursor:pointer;border-radius:3px}.install-app :is(button):focus-visible,.install-app__footer-link:focus-visible{outline:2px solid #ff995e;outline-offset:3px}.install-app__footer-link{border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
+
+/* The persistent footer entry uses Chronolyte's fiery signature. */
+.install-app__footer-link{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;color:#fff4e9;font:700 12px/1.2 var(--sans);text-decoration:none;border:1px solid #ff8e59;border-radius:3px;background:linear-gradient(110deg,#a92f0b,#f6531b,#a92f0b);background-size:200% 100%;box-shadow:0 0 16px #fa552b55;animation:install-ember 4s ease-in-out infinite;transition:box-shadow .2s}
+.install-app__footer-link:hover{box-shadow:0 0 23px #ff713eaa}
+@keyframes install-ember{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+html[data-motion='paused'] .install-app__footer-link{animation:none}
+@media(prefers-reduced-motion:reduce){.install-app__footer-link{animation:none}}

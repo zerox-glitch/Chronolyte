@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -16,10 +17,14 @@ import {
   Layers,
   Zap,
 } from 'lucide-react';
+import { ProjectComputer } from './components/visual/ProjectComputer';
+import { useActiveArt } from './components/visual/FireArtwork';
 import { LeadCaptureForm } from './components/LeadCaptureForm';
 import { FeaturedBlogs } from './components/FeaturedBlogs';
 import { CtaBand, EditorialPage, SectionHead, Sheet } from './components/editorial/EditorialPage';
-import { StudioArtwork } from './components/editorial/StudioArtwork';
+import { LuminousField } from './components/editorial/LuminousField';
+import './styles/home-immersive.css';
+import { ConceptScreen, WebsiteCapture, HomeHeroCard } from './components/visual/WorkVisual';
 import { MotionSwitch } from './components/editorial/MotionPreferences';
 import { CONTACT_PHONE_TEL, CONTACT_PHONE_DISPLAY } from './constants/siteContact.js';
 
@@ -231,16 +236,33 @@ const defaultHomeContent: HomePageContent = {
 
 function Hero({ content }: { content: HomePageContent['hero'] }) {
   const [intro, ...note] = content.subheadline.split('\n');
+  const { ref, active } = useActiveArt();
+  const [headlineIndex, setHeadlineIndex] = useState(0);
+  const [interacting, setInteracting] = useState(false);
+  const headlines = [
+    [content.headline_1, content.headline_2],
+    ['Websites\nthat', 'come alive.'],
+    ['Smarter AI &\nautomation', 'that works.'],
+    ['Your SaaS\nidea.', 'built to launch.'],
+    ['Web & mobile\napps.', 'made to move.'],
+    ['Your vision.\nOur expertise.', 'let’s build it.'],
+  ];
+  useEffect(() => {
+    if (!active || interacting) return;
+    const timer = window.setInterval(() => setHeadlineIndex(index => (index + 1) % 6), 5000);
+    return () => window.clearInterval(timer);
+  }, [active, interacting]);
   return (
     <section className="studio-hero" aria-labelledby="home-title">
+      <LuminousField />
       <div className="studio-hero__inner">
-        <div className="studio-hero__copy">
+        <div className="studio-hero__copy" ref={ref} onMouseEnter={() => setInteracting(true)} onMouseLeave={() => setInteracting(false)} onFocusCapture={() => setInteracting(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false); }}>
           <p className="studio-eyebrow">
             <span className="signal-rule" />
             Chronolyte / Independent digital studio
           </p>
-          <h1 id="home-title" className="studio-headline">
-            <span>{content.headline_1}</span> <em>{content.headline_2}</em>
+          <h1 id="home-title" className="studio-headline" aria-label={`${content.headline_1} ${content.headline_2}. Websites, mobile and web apps, SaaS, AI and automation built around your vision.`}>
+            <span className="studio-headline__visual" aria-hidden="true"><AnimatePresence initial={false} mode="popLayout"><motion.span key={headlineIndex} className={`studio-headline__message ${headlineIndex ? 'studio-headline__message--alternate' : ''}`} initial={{ x: '28%', opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: '-28%', opacity: 0 }} transition={{ duration: .55, ease: 'easeInOut' }}><span>{headlines[headlineIndex][0]}</span><em>{headlines[headlineIndex][1]}</em></motion.span></AnimatePresence></span>
           </h1>
           <p className="studio-intro">{intro}</p>
           <div className="ed-btn-row studio-hero__actions">
@@ -260,7 +282,7 @@ function Hero({ content }: { content: HomePageContent['hero'] }) {
             </p>
           )}
         </div>
-        <StudioArtwork interactive />
+        <div className="home-work-hero"><HomeHeroCard /></div>
       </div>
     </section>
   );
@@ -313,6 +335,7 @@ function ProjectPlanner({ badge }: { badge: string }) {
             </li>
           ))}
         </ul>
+        <ProjectComputer />
       </div>
       <LeadCaptureForm eyebrow={badge} />
     </Sheet>
@@ -324,6 +347,7 @@ function ServicesSection({ content }: { content: HomePageContent['services'] }) 
   const [expanded, setExpanded] = useState<number | null>(0);
   return (
     <Sheet id="services" tone="graphite" innerClassName="service-directory">
+      <LuminousField variant="section" />
       <SectionHead
         rubric="What we build"
         number="02 / 07"
@@ -361,6 +385,7 @@ function ServicesSection({ content }: { content: HomePageContent['services'] }) 
           </article>
         ))}
       </div>
+      <div className="ed-btn-row section-actions"><Link to="/services" className="ed-btn ed-btn--ghostOnDark">Explore all services, including AI & automation <ArrowRight size={16} /></Link></div>
     </Sheet>
   );
 }
@@ -409,6 +434,7 @@ function ProcessSection({ content }: { content: HomePageContent['process'] }) {
       <ol className="process-track">
         {(content.steps.length ? content.steps : defaultSteps).map((s) => (
           <li key={s.step}>
+            <div className="price-visual"><ConceptScreen type={s.step === '01' ? 'website' : s.step === '02' ? 'dashboard' : s.step === '03' ? 'store' : 'automation'} compact /></div>
             <div className="process-marker">
               <span>Step {s.step}</span>
               <ArrowRight size={17} />
@@ -460,6 +486,15 @@ function IndustriesSection({ content }: { content: HomePageContent['industries']
 }
 
 export function MainSite() {
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+    const sections = document.querySelectorAll('.ed-home .ed-sheet');
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      entry.target.classList.toggle('home-in-view', entry.isIntersecting);
+    }), { threshold: 0.08 });
+    sections.forEach(section => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
   const [homeContent, setHomeContent] = useState<HomePageContent>(defaultHomeContent);
   const [websiteStartingPrice, setWebsiteStartingPrice] = useState<string | null>(null);
 
@@ -508,6 +543,7 @@ export function MainSite() {
           ),
         }}
       />
+      <Sheet tone="paper"><SectionHead rubric="Selected work" number="STUDIO / 01" title={<>A closer look <em>at the work.</em></>} lede="A live studio site and illustrative interface studies—clearly labelled, always." /><div className="work-showcase-grid"><figure><WebsiteCapture variant="home"/><figcaption>Chronolyte <span>Our studio website</span></figcaption></figure><figure><ConceptScreen type="dashboard"/><figcaption>Product design <span>Illustrative design study</span></figcaption></figure><figure><ConceptScreen type="store"/><figcaption>Commerce <span>Illustrative design study</span></figcaption></figure></div></Sheet>
       <ProcessSection content={homeContent.process} />
       <IndustriesSection content={homeContent.industries} />
       <Sheet tone="white">

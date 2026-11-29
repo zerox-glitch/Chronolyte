@@ -4,7 +4,7 @@
  * Env vars:
  *   DATABASE_URL     (required in production) — Neon Postgres connection string
  *   ADMIN_USERNAME / ADMIN_PASSWORD / ADMIN_EMAIL — seeded on first run
- *   SITE_URL         — canonical site origin for SEO (default https://chronolyte.com)
+ *   SITE_URL         — canonical site origin for SEO (default https://www.chronolyteai.site)
  *
  * Without DATABASE_URL the function runs in local mode using a JSON file store.
  */

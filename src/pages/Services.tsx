@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Minus, Plus } from 'lucide-react';
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_TEL } from '../constants/siteContact.js';
+import { ConceptScreen } from '../components/visual/WorkVisual';
 import { CtaBand, PageHero, SectionHead, Sheet } from '../components/editorial/EditorialPage';
 
 interface ServiceItem {
@@ -318,6 +319,7 @@ export function Services() {
               </button>
             </div>
 
+            <figure className="category-work"><ConceptScreen type={categoryIndex === 0 ? 'website' : categoryIndex === 2 ? 'automation' : 'dashboard'} compact /><figcaption className="service-visual__caption">Illustrative design study · not client work</figcaption></figure>
             <AnimatePresence initial={false}>
               {isOpen && (
                 <motion.div

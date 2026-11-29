@@ -19,3 +19,11 @@ body { font-family: var(--sans); color: var(--text); background: var(--canvas); 
 #root > :is(main,article) :is(h2,h3) { font-weight: 800; font-size: 1.4rem; margin: 1.5rem 0 .6rem; }
 #root > :is(main,article) :is(ol,ul) { padding-left: 1.5em; list-style: revert; }
 #root > :is(main,article) a { color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px; }
+
+.route-skeleton { min-height: 420px; padding: 70px var(--edge); display: flex; flex-direction: column; gap: 17px; background: var(--canvas); }
+.route-skeleton > div { background: #e2e4dc; border-radius: 3px; }
+.route-skeleton__label { width: 130px; height: 12px; margin-bottom: 15px; }
+.route-skeleton__title { width: min(670px, 90%); height: clamp(42px, 6vw, 78px); }
+.route-skeleton__title--short { width: min(420px, 70%); }
+.route-skeleton__copy { width: min(500px, 85%); height: 14px; margin-top: 12px; }
+.route-skeleton__copy--short { width: min(300px, 65%); margin-top: 0; }

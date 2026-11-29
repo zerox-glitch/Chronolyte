@@ -1,4 +1,4 @@
-import { StudioCover } from '../components/editorial/StudioCover';
+import { GuideFireCover } from '../components/visual/FireArtwork';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, BookOpen, CalendarDays, Clock3, Search } from 'lucide-react';
@@ -253,10 +253,10 @@ export function BlogListing() {
             {blogs.map((blog) => (
               <Link key={blog.id} to={`/blog/${blog.slug}`} className="ed-card" style={{ padding: 0, overflow: 'hidden', textDecoration: 'none' }}>
                 <div style={{ position: 'relative', aspectRatio: '16 / 9', overflow: 'hidden', background: 'var(--alloy)', borderBottom: '1px solid var(--line)' }}>
-                  <StudioCover src={blog.featured_image} alt={blog.featured_image_alt} title={blog.title} />
-                  <span className="ed-chip" style={{ position: 'absolute', left: 12, top: 12, background: 'var(--canvas)' }}>{blog.category}</span>
+                  <GuideFireCover title={blog.title} />
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', flex: 1, padding: 'clamp(16px, 2vw, 22px)' }}>
+                  <span className="ed-chip" style={{ alignSelf: 'flex-start', marginBottom: '0.7rem' }}>{blog.category}</span>
                   <h3 className="ed-card__title" style={{ marginTop: 0 }}>{blog.title}</h3>
                   <p className="ed-card__body" style={{ flexGrow: 1 }}>{blog.excerpt}</p>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem 0.9rem', marginTop: '0.9rem', paddingTop: '0.8rem', borderTop: '1px solid var(--line)', fontSize: '0.74rem', color: 'var(--muted)' }}>

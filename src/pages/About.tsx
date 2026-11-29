@@ -1,3 +1,4 @@
+import { ConceptScreen } from '../components/visual/WorkVisual';
 import { useState, useEffect, type ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -76,7 +77,7 @@ const defaultContent: AboutContent = {
     headline: 'Born from a Vision to Bend Time',
     paragraphs: [
       'Chronolyte was founded with a singular mission: to harness the power of artificial intelligence to deliver exceptional digital solutions at unprecedented speeds. We saw an opportunity to transform how businesses approach digital transformation.',
-      'As a dedicated full-stack developer and AI specialist, we bring the agility and personalized attention of a boutique agency with the capabilities and expertise of a full-scale development team. Every project receives our complete focus, commitment, and strategic insight.',
+      'As a dedicated team of full-stack developers and AI specialists, we bring the agility and personalized attention of a boutique agency with the capabilities and expertise of a full-scale development team. Every project receives our complete focus, commitment, and strategic insight.',
       'We believe that the best digital experiences come from the perfect fusion of AI-powered efficiency and human creativity. That\'s the Chronolyte advantage—where cutting-edge technology meets masterful craftsmanship.'
     ],
     mission_title: 'Our Mission',
@@ -120,7 +121,8 @@ export function About() {
       .catch(err => console.error('Failed to load about content:', err));
   }, []);
 
-  const stats = content.stats;
+  // The owner has confirmed the 50+ projects claim; other numerical claims await confirmation.
+  const stats = content.stats.filter(stat => /50\+/.test(stat.value) && /project/i.test(stat.label));
   const values = content.values.items;
 
   return (
@@ -170,6 +172,7 @@ export function About() {
               title={<>Born from a vision to <em>bend time</em></>}
             />
             <div className="ed-copy" style={{ display: 'grid', gap: '1rem', marginTop: '1.4rem' }}>
+              <figure style={{ margin: '0 0 2rem' }}><ConceptScreen type="website"/><figcaption className="studio-desk-caption">Studio design study · illustrative</figcaption></figure>
               {content.story.paragraphs.map((paragraph, idx) => (
                 <p key={idx} style={{ margin: 0, fontSize: '1.02rem' }}>{paragraph}</p>
               ))}

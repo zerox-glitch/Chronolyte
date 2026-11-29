@@ -1,9 +1,12 @@
+import { ProjectComputer } from '../components/visual/ProjectComputer';
 import { ReadingLayout } from '../components/editorial/ReadingLayout';
-import { StudioCover } from '../components/editorial/StudioCover';
+import { GuideFireCover } from '../components/visual/FireArtwork';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, Clock3, Eye } from 'lucide-react';
-import { Sheet } from '../components/editorial/EditorialPage';
+import { GuideVisual } from '../components/visual/WorkVisual';
+import { NotFound } from './NotFound';
+import { InnerAmbient, Sheet } from '../components/editorial/EditorialPage';
 import { BlogRecord, formatBlogDate, normalizeBlog } from '../utils/blog';
 
 function setDocumentMeta(selector: string, attribute: string, value: string, create: () => HTMLElement) {
@@ -32,18 +35,21 @@ export function BlogPost() {
   const [relatedBlogs, setRelatedBlogs] = useState<BlogRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     const fetchBlog = async () => {
       setLoading(true);
       setError('');
+      setNotFound(false);
       setBlog(null);
       setRelatedBlogs([]);
       window.scrollTo({ top: 0, behavior: 'auto' });
 
       try {
         const response = await fetch(`/api/blogs.php?action=get&slug=${encodeURIComponent(slug || '')}`);
+        if (response.status === 404) { if (!cancelled) setNotFound(true); return; }
         const data = await response.json() as BlogPostResponse;
         if (!response.ok || !data.success || !data.data) {
           throw new Error(data.message || 'This guide may have moved or no longer exists.');
@@ -145,10 +151,13 @@ export function BlogPost() {
     return () => { cancelled = true; };
   }, [slug]);
 
+  if (!loading && notFound) return <NotFound />;
+
   return (
     <>
       {loading ? (
-        <Sheet tone="paper">
+        <Sheet tone="paper" className="guide-ambient">
+          <InnerAmbient />
           <div style={{ display: 'grid', gap: '0.8rem' }}>
             <div style={{ height: 14, width: 200, background: 'rgba(31,39,35,0.12)', borderRadius: 2 }} />
             <div style={{ height: 46, width: '70%', background: 'rgba(31,39,35,0.12)', borderRadius: 2 }} />
@@ -160,7 +169,8 @@ export function BlogPost() {
           </div>
         </Sheet>
       ) : error || !blog ? (
-        <Sheet tone="paper" medium>
+        <Sheet tone="paper" medium className="guide-ambient">
+          <InnerAmbient />
           <div style={{ textAlign: 'center', padding: '1.5rem 0' }}>
             <div style={{ margin: '0 auto 1rem', width: 54, height: 54, display: 'grid', placeItems: 'center', borderRadius: 4, background: 'var(--signal-wash)', border: '1px solid var(--line)', color: 'var(--accent-ink)' }}>
               <BookOpen className="h-6 w-6" />
@@ -174,7 +184,8 @@ export function BlogPost() {
         </Sheet>
       ) : (
         <>
-          <Sheet tone="paper">
+          <Sheet tone="paper" className="guide-ambient">
+            <InnerAmbient />
             <nav aria-label="Breadcrumb" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.45rem', marginBottom: '1.4rem', fontSize: '0.8rem', color: 'var(--muted)' }}>
               <Link to="/" className="ed-link" style={{ textDecoration: 'none' }}>Home</Link>
               <span aria-hidden="true">/</span>
@@ -188,7 +199,7 @@ export function BlogPost() {
             </nav>
 
             <article className="guide-story">
-              <div className={`article-spread ${!blog.featured_image ? 'article-spread--text' : ''}`}><header>
+              <div className="article-spread"><header>
                 <span className="ed-chip"><BookOpen className="h-3.5 w-3.5" /> {blog.category}</span>
                 <h1 className="ed-hero__title" style={{ fontSize: 'clamp(2.1rem, 5vw, 4.4rem)', marginTop: '0.8rem' }}>{blog.title}</h1>
                 {blog.excerpt && <p className="ed-lede">{blog.excerpt}</p>}
@@ -197,17 +208,16 @@ export function BlogPost() {
                   <span style={{ fontWeight: 700, color: 'var(--text)' }}>By {blog.author_name}</span>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><CalendarDays className="h-4 w-4" /> {formatBlogDate(blog.published_at, { year: 'numeric', month: 'long', day: 'numeric' })}</span>
                   {blog.reading_time > 0 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><Clock3 className="h-4 w-4" /> {blog.reading_time} min read</span>}
-                  {blog.view_count > 0 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><Eye className="h-4 w-4" /> {blog.view_count.toLocaleString()} views</span>}
+                  {blog.view_count >= 100 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><Eye className="h-4 w-4" /> {blog.view_count.toLocaleString()} {blog.view_count === 1 ? 'view' : 'views'}</span>}
                 </div>
               </header>
 
-              {blog.featured_image && (
-                <figure className="article-cover"><StudioCover src={blog.featured_image} alt={blog.featured_image_alt} title={blog.title} eager /></figure>
-              )}
+              <ProjectComputer page="/blog" />
               </div>
 
               <ReadingLayout docKey={blog.slug}>
                 <div className="ed-prose">
+                <GuideVisual slug={blog.slug} />
                 {blog.content ? (
                   <div dangerouslySetInnerHTML={{ __html: blog.content }} />
                 ) : (
@@ -266,7 +276,7 @@ export function BlogPost() {
                 {relatedBlogs.map((related) => (
                   <Link key={related.id} to={`/blog/${related.slug}`} className="ed-card" style={{ padding: 0, overflow: 'hidden', textDecoration: 'none' }}>
                     <div style={{ position: 'relative', aspectRatio: '16 / 9', overflow: 'hidden', background: 'var(--alloy)', borderBottom: '1px solid var(--line)' }}>
-                      <StudioCover src={related.featured_image} alt={related.featured_image_alt} title={related.title} />
+                      <GuideFireCover title={related.title} />
                     </div>
                     <div style={{ padding: 'clamp(14px, 2vw, 20px)' }}>
                       <span style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--accent-ink)' }}>{related.category}</span>

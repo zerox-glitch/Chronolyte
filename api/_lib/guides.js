@@ -22,7 +22,7 @@ export function guidePosts() {
   const UPDATED = '2026-09-30';
   const affordableWebsiteFaqs = [
     ['Can I get a high-quality website on a small budget?', 'Yes, if you match the scope to your budget. Start with the pages and features that support your main goal, keep the first release focused, and make sure mobile usability, clear content, security, and ownership are not overlooked.'],
-    ['How much does an affordable small-business website cost?', 'Chronolyte currently offers limited-scope business websites starting at $499 and landing pages starting at $199. These are starting quotes, not guaranteed totals; final prices depend on requirements.'],
+    ['How much does an affordable small-business website cost?', 'Chronolyte currently offers limited-scope business websites starting at $500 and landing pages starting at $500. These are starting quotes, not guaranteed totals; final prices depend on requirements.'],
     ['Can I build a personal website for less than a business website?', 'A simple portfolio or résumé site can need fewer pages and features than a business website, so a builder or focused landing-page scope may fit. A custom portfolio, blog, booking flow, or store can change the estimate.'],
     ['What should I include in a free website assessment request?', 'Share your goal, audience, current site if any, must-have pages or features, examples you like, budget range, and target timing. This helps a provider propose a relevant scope and quote.'],
     ['Does an affordable website guarantee more customers or search rankings?', 'No. A well-planned website supports credibility and customer journeys, but traffic and sales also depend on demand, competition, marketing, offer, and follow-up. No provider can guarantee search rankings or AI recommendations.'],
@@ -40,15 +40,15 @@ export function guidePosts() {
       cover_image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&h=630&fit=crop',
       featured: 1, read_time: 7, status: 'published',
       seo_title: 'How Much Does a Website Cost in 2026? Real Price Ranges',
-      seo_description: 'Website costs in 2026: landing pages $500-$2,500, business sites $2,000-$8,000, e-commerce $2,500-$15,000, custom builds $8,000-$60,000+. Plus hidden costs to budget for.',
+      seo_description: 'Website costs in 2026: landing pages $500-$2,500, business sites $2,000-$8,000, e-commerce starting at $1,500, brand-led websites $8,000-$25,000+ and web apps $15,000-$60,000+. Plus hidden costs to budget for.',
       content:
-        P('<strong>Short answer:</strong> a simple landing page costs about <strong>$500-$2,500</strong>, a small business website <strong>$2,000-$8,000</strong>, an e-commerce store <strong>$2,500-$15,000</strong>, and a custom-designed or custom-coded website <strong>$8,000-$60,000+</strong>. Add roughly <strong>$20-$100 per month</strong> for hosting, domain and maintenance.') +
+        P('<strong>Short answer:</strong> a simple landing page costs about <strong>$500-$2,500</strong>, a small business website <strong>$2,000-$8,000</strong>, an e-commerce store <strong>starting at $1,500</strong>, a brand-led website <strong>$8,000-$25,000+</strong>, and a web app <strong>$15,000-$60,000+</strong>. Add roughly <strong>$20-$100 per month</strong> for hosting, domain and maintenance.') +
         H2('Website cost by type') +
         T(['Type of website', 'Typical one-off cost', 'Typical timeline'], [
           ['DIY template builder (Wix, Squarespace)', '$0 - $500 plus subscription', 'Days'],
-          ['Landing page (1 page)', '$500 - $2,500', '1 - 2 weeks'],
+          ['Landing page (1 page)', '$500 - $2,500', '1 day'],
           ['Small business site (5-10 pages)', '$2,000 - $8,000', '3 - 6 weeks'],
-          ['E-commerce store (Shopify / WooCommerce)', '$2,500 - $15,000', '3 - 8 weeks'],
+          ['E-commerce store (Shopify / WooCommerce)', 'Starting at $1,500', '3 - 8 weeks'],
           ['Custom-designed, brand-led website', '$8,000 - $25,000+', '6 - 12 weeks'],
           ['Custom web application or portal', '$15,000 - $60,000+', '2 - 5 months']
         ]) +
@@ -179,7 +179,7 @@ export function guidePosts() {
         ]) +
         H2('Typical web developer rates in 2026') +
         UL([
-          '<strong>Junior or budget freelancer:</strong> about $15-$35 per hour.',
+          '<strong>Junior or budget freelancer:</strong> about $25-$35 per hour.',
           '<strong>Mid-level freelancer:</strong> about $35-$80 per hour.',
           '<strong>Senior freelancer or studio developer:</strong> about $80-$150+ per hour.',
           '<strong>Dedicated developer through a studio:</strong> about $4,000-$15,000 per month.'
@@ -226,15 +226,15 @@ export function guidePosts() {
     {
       slug: 'saas-mvp-development-guide',
       title: 'SaaS MVP Development: The Practical Guide for Founders',
-      excerpt: 'How to build a SaaS MVP: scope, tech stack, cost ($20k-$75k typical), timeline, and the mistakes that sink first-time founders.',
+      excerpt: 'How to build a SaaS MVP: scope, tech stack, cost (starting at $10,000), timeline, and the mistakes that sink first-time founders.',
       category: 'SaaS Guides',
       tags: JSON.stringify(['saas mvp', 'build a saas product', 'saas development cost', 'mvp development']),
       cover_image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&h=630&fit=crop',
       featured: 1, read_time: 8, status: 'published',
       seo_title: 'SaaS MVP Development Guide: Steps, Cost & Timeline (2026)',
-      seo_description: 'How to build a SaaS MVP: validate, scope one core journey, pick a stack, and launch. Typical cost $20,000-$75,000, timeline 2-4 months. Mistakes to avoid.',
+      seo_description: 'How to build a SaaS MVP: validate, scope one core journey, pick a stack, and launch. Starting at $10,000, timeline 2-4 months. Mistakes to avoid.',
       content:
-        P('<strong>Short answer:</strong> a SaaS MVP is the smallest subscription product that proves people will pay to solve a specific problem. It typically costs <strong>$20,000-$75,000</strong> and takes <strong>2-4 months</strong> to build with a professional team. The steps: validate the problem, define one core user journey, design and prototype, build, launch to a small group and iterate.') +
+        P('<strong>Short answer:</strong> a SaaS MVP is the smallest subscription product that proves people will pay to solve a specific problem. It starts at <strong>$10,000</strong> and takes <strong>2-4 months</strong> to build with a professional team. The steps: validate the problem, define one core user journey, design and prototype, build, launch to a small group and iterate.') +
         H2('What is a SaaS MVP?') +
         P('A minimum viable product (MVP) is the simplest version of your software that delivers real value to early customers. It is not a buggy prototype — it is a focused product that does one job well, with just enough surrounding features (accounts, billing, basic admin) to be usable and chargeable.') +
         H2('The 7 steps to build a SaaS MVP') +
@@ -266,9 +266,9 @@ export function guidePosts() {
         ]) +
         H2('SaaS MVP cost and timeline') +
         T(['Stage', 'Typical cost', 'Typical timeline'], [
-          ['Clickable prototype', '$3,000 - $10,000', '2 - 4 weeks'],
-          ['MVP', '$20,000 - $75,000', '2 - 4 months'],
-          ['Full v1 (teams, integrations, advanced admin)', '$75,000 - $200,000', '5 - 9 months']
+          ['Clickable prototype', 'From $3,000', '2 - 4 weeks'],
+          ['MVP', 'Starting at $10,000', '2 - 4 months'],
+          ['Full v1 (teams, integrations, advanced admin)', 'Starting at $75,000', '5 - 9 months']
         ]) +
         P('Typical market ranges in USD. Your exact cost depends on features, design depth and integrations.') +
         H2('Common SaaS MVP mistakes') +
@@ -283,7 +283,7 @@ export function guidePosts() {
         H2('Frequently asked questions') +
         FAQ([
           ['How long does it take to build a SaaS MVP?', 'Most SaaS MVPs take 2-4 months with a professional team, after a short scoping and design phase.'],
-          ['How much does a SaaS MVP cost?', 'Typically $20,000-$75,000, depending on features, integrations and design.'],
+          ['How much does a SaaS MVP cost?', 'Starting at $10,000, depending on features, integrations and design.'],
           ['Can I build a SaaS MVP with no-code tools?', 'Yes, for validating demand. No-code is fine for early tests, but custom code gives you control over performance, data and costs as you grow.'],
           ['What should an MVP include?', 'One core user journey, accounts, subscription billing, a basic admin panel and analytics.']
         ]),
@@ -371,10 +371,11 @@ export function guidePosts() {
         H2('What does affordable website design cost?') +
         P('There is no single price for “a website.” Pages, copy, custom design, booking or payment functions, migrations, integrations, and support all affect the scope. For context, these are Chronolyte’s currently published planning ranges—not an industry-wide average or a guaranteed quote:') +
         T(['Project type', 'Published planning range', 'Published typical timeline'], [
-          ['Landing page', '$500–$2,500', '1–2 weeks'],
+          ['Landing page', '$500–$2,500', '1 day'],
           ['Business website', '$2,000–$8,000', '3–6 weeks'],
-          ['E-commerce store', '$2,500–$15,000', '3–8 weeks'],
-          ['SaaS MVP', '$20,000–$75,000', '2–4 months']
+          ['E-commerce store', 'Starting at $1,500', '3–8 weeks'],
+          ['SaaS MVP', 'Starting at $10,000', '2–4 months'],
+          ['Mobile app', 'From $15,000', '2–7 months']
         ]) +
         P('A small personal portfolio may fit a focused landing-page scope, while a site with a content system, booking flow, member accounts, or custom integrations can need a different estimate. See the <a href="/pricing">current pricing page</a> and request a scope based on your actual requirements. Hosting, domain registration, paid plugins, payment processing, and ongoing content or maintenance can be separate costs; ask what is and is not included.') +
         H2('Choose the right way to build it') +

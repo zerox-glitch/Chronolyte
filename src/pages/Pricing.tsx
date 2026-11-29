@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { ConceptScreen } from '../components/visual/WorkVisual';
 import { ProjectIntakeForm } from '../components/ProjectIntakeForm';
 import { CheckCircle2, ChevronDown, Clock, Shield, CreditCard, HeartHandshake, ArrowRight } from 'lucide-react';
 import { CtaBand, PageHero, SectionHead, Sheet } from '../components/editorial/EditorialPage';
@@ -40,6 +41,7 @@ function PricingCard({ tier, isPopular = false, onStartProject }: PricingCardPro
       className="ed-card h-full"
       style={isMostPopular ? { borderColor: 'var(--accent-ink)', borderWidth: 2, boxShadow: 'inset 0 3px var(--signal)' } : undefined}
     >
+      <div className="price-visual"><ConceptScreen type={/commerce|store/i.test(tier.name) ? 'store' : /saas|app|developer/i.test(tier.name) ? 'dashboard' : 'website'} compact /><p className="service-visual__caption">Illustrative concept</p></div>
       {isMostPopular && (
         <span className="ed-chip" style={{ alignSelf: 'flex-start', marginBottom: '0.7rem', background: 'var(--accent-ink)', borderColor: 'var(--accent-ink)', color: 'var(--white)' }}>
           Most popular
@@ -170,11 +172,11 @@ export function Pricing() {
     { question: 'What do you need from me to launch quickly?', answer: 'Your logo, text, service details, images, contact details, domain/hosting access and one person available to provide feedback. Deadlines begin once the agreed materials and approvals are ready.' },
     {
       question: "How long does it take to complete my project?",
-      answer: "Timeline varies by project complexity. Simple, pre-scoped landing pages may be delivered in 48 hours and eligible brochure websites within 7 days once materials and approvals are complete. Complex stores, AI tools, apps, and SaaS require an individual timeline. We provide a detailed timeline during the discovery phase."
+      answer: "Timeline varies by project complexity. Simple, pre-scoped landing pages may be delivered in 1 day and eligible Starter websites in 3–7 days once materials and approvals are complete. Complex stores, AI tools, apps, and SaaS require an individual timeline. We provide a detailed timeline during the discovery phase."
     },
     {
       question: "Do you offer revisions after launch?",
-      answer: "Yes! All projects include 14 days of free post-launch support. We also offer monthly maintenance plans starting at $200-500/month."
+      answer: "Yes! All projects include 14 days of free post-launch support. We also offer monthly maintenance plans from $99/month."
     },
     {
       question: "What tech stack do you use?",
@@ -182,8 +184,9 @@ export function Pricing() {
     },
     {
       question: "Can I upgrade my plan later?",
-      answer: "Absolutely! We design all projects with scalability in mind. You can start with a Starter plan and upgrade as your business grows."
+      answer: "Absolutely! We design all projects with scalability in mind. You can start with the Starter website and upgrade as your business grows."
     },
+    { question: "Can I get a refund?", answer: 'Full refund if you cancel before work starts. Once work begins, deposits are non-refundable. Incomplete work is refunded pro-rata. 14-day satisfaction guarantee on new purchases. Billing errors: contact us within 30 days.' },
     {
       question: "What's your payment structure?",
       answer: "We use a simple 50/50 model: 50% upfront to start, 50% upon completion. For larger projects ($15k+), we can discuss milestone-based payments."
@@ -273,6 +276,7 @@ export function Pricing() {
         <div className="grid gap-4 md:grid-cols-3">
           {[['01', 'Choose a package', 'Review the current prices and features above.'], ['02', 'Agree on scope', 'Confirm pages, integrations, timeline and a written final quote.'], ['03', 'Launch and hand over', 'Review, approve and receive your agreed deliverables.']].map(([step, title, description]) => (
             <article key={step} className="ed-card h-full">
+              <div className="price-visual"><ConceptScreen type={step === '01' ? 'website' : step === '02' ? 'dashboard' : 'store'} compact /></div>
               <span className="ed-card__num">{step}</span>
               <h3 className="ed-card__title">{title}</h3>
               <p className="ed-card__body">{description}</p>

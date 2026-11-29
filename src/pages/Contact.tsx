@@ -1,3 +1,5 @@
+import { WorkPlate } from '../components/visual/WorkVisual';
+import { SERVICE_GROUPS } from '../data/serviceOptions';
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -31,7 +33,7 @@ const defaultContactContent: ContactContent = {
     description: "Ready to transform your vision into reality? We'd love to hear from you."
   },
   info: {
-    email: "hello@chronolyte.com",
+    email: "hello@chronolyteai.site",
     phone: CONTACT_PHONE_DISPLAY,
     response_time: "We typically respond within 24 hours"
   },
@@ -68,32 +70,8 @@ export function Contact() {
       .catch(err => console.error('Failed to load contact content:', err));
   }, []);
 
-  const budgetsByService = {
-    website: [
-      { label: 'Starter Business Website', value: 600 },
-      { label: 'Pro Business Website', value: 950 },
-      { label: 'AI-Enhanced Website', value: 1400 },
-      { label: 'Custom Web Platform', value: 2500 }
-    ],
-    saas: [
-      { label: 'MVP SaaS Build', value: 3000 },
-      { label: 'Growth SaaS Platform', value: 6500 },
-      { label: 'Scale SaaS System', value: 9500 },
-      { label: 'Enterprise SaaS', value: 15000 }
-    ],
-    automation: [
-      { label: 'Basic Automation', value: 600 },
-      { label: 'Smart Automation', value: 1500 },
-      { label: 'Automation Suite', value: 3000 }
-    ],
-    'ai-tools': [
-      { label: 'AI Tool Starter', value: 900 },
-      { label: 'AI Tool Pro', value: 2500 },
-      { label: 'AI Tool Scale', value: 5000 },
-      { label: 'AI Tool Enterprise', value: 10000 }
-    ],
-    other: []
-  };
+  // A budget is a client estimate, not an invented package or minimum.
+  const budgetsByService: Record<string, { label: string; value: number }[]> = { other: [] };
 
   const getMinBudget = (service: string) => {
     const options = budgetsByService[service as keyof typeof budgetsByService];
@@ -140,7 +118,7 @@ export function Contact() {
     
     try {
       const budget = formData.customBudget || formData.budgetOption;
-      const selectedOption = budgetsByService[formData.service as keyof typeof budgetsByService].find(
+      const selectedOption = (budgetsByService[formData.service as keyof typeof budgetsByService] || []).find(
         opt => opt.value.toString() === formData.budgetOption
       )?.label || 'Custom';
 
@@ -160,9 +138,9 @@ export function Contact() {
           email: formData.email,
           phone: formData.phone,
           company: formData.company,
-          service_interested: serviceNames[formData.service],
+          service_interested: serviceNames[formData.service] || formData.service,
           budget: budget,
-          notes: `Service Type: ${serviceNames[formData.service]}\nPackage Selected: ${selectedOption}\nProject Details: ${formData.message}`,
+          notes: `Service Type: ${serviceNames[formData.service] || formData.service}\nPackage Selected: ${selectedOption}\nProject Details: ${formData.message}`,
           status: 'new',
           source: 'contact-form'
         })
@@ -216,8 +194,8 @@ export function Contact() {
         </svg>
       ),
       title: "Email",
-      value: "hello@chronolyte.com",
-      href: "mailto:hello@chronolyte.com"
+      value: "hello@chronolyteai.site",
+      href: "mailto:hello@chronolyteai.site"
     },
     {
       icon: (
@@ -304,8 +282,9 @@ export function Contact() {
               title={<>Tell us about <em>the project</em></>}
               lede={pageContent.form.description}
             />
+            <div className="work-inline"><WorkPlate variant="services" /></div>
             <div style={{ display: 'grid', gap: '0.55rem', marginTop: '1.4rem', fontSize: '0.88rem', color: 'var(--copy)' }}>
-              <a href={`mailto:hello@chronolyte.com`} className="ed-link" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}><Mail className="h-4 w-4" /> hello@chronolyte.com</a>
+              <a href={`mailto:hello@chronolyteai.site`} className="ed-link" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}><Mail className="h-4 w-4" /> hello@chronolyteai.site</a>
               <a href={CONTACT_PHONE_TEL} className="ed-link" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}><Phone className="h-4 w-4" /> {CONTACT_PHONE_DISPLAY}</a>
               <a href={CONTACT_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="ed-link">WhatsApp {CONTACT_PHONE_DISPLAY}</a>
             </div>
@@ -352,11 +331,8 @@ export function Contact() {
                   <label htmlFor="service" className="ed-label">Service interested in *</label>
                   <select id="service" name="service" required value={formData.service} onChange={handleChange} className="ed-select">
                     <option value="">Select a service</option>
-                    <option value="saas">SaaS Development</option>
-                    <option value="website">Website Development</option>
-                    <option value="automation">AI Automation</option>
-                    <option value="ai-tools">Custom AI Tools</option>
-                    <option value="other">Other</option>
+                    {SERVICE_GROUPS.map(group => <optgroup key={group.name} label={group.name}>{group.services.map(service => <option key={service} value={service}>{service}</option>)}</optgroup>)}
+                  <option value="other">Other</option>
                   </select>
                 </div>
 

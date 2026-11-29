@@ -1,9 +1,13 @@
 import type { ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { LuminousField } from './LuminousField';
+import { OpeningSequence } from './OpeningSequence';
+import '../../styles/site-motion.css';
 import { ArrowUpRight } from 'lucide-react';
 import { SiteNavigation } from '../SiteNavigation';
 import { Footer } from '../Footer';
-import { StudioArtwork, ClosingDrawing, type StudyKind } from './StudioArtwork';
+import { ProjectComputer } from '../visual/ProjectComputer';
+import { ClosingDrawing, type StudyKind } from './StudioArtwork';
 
 export type SheetTone = 'paper' | 'white' | 'graphite' | 'fog' | 'alloy' | 'ink' | 'silver';
 
@@ -11,6 +15,7 @@ export type SheetTone = 'paper' | 'white' | 'graphite' | 'fog' | 'alloy' | 'ink'
 export function EditorialPage({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
     <div className={`ed-site ${className}`}>
+      <OpeningSequence />
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
@@ -65,6 +70,12 @@ interface PageHeroProps {
   study?: StudyKind;
   visual?: ReactNode;
 }
+export function InnerAmbient() {
+  const { pathname } = useLocation();
+  const seed = [...pathname].reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) >>> 0, 0);
+  return <LuminousField variant="inner" seed={seed} />;
+}
+
 export function PageHero({
   eyebrow,
   title,
@@ -74,11 +85,12 @@ export function PageHero({
   tone = 'paper',
   children,
   className = '',
-  study = 'register',
   visual,
 }: PageHeroProps) {
+  const { pathname } = useLocation();
   return (
     <Sheet tone={tone} className={`ed-hero ${className}`}>
+      <InnerAmbient />
       <div className="inner-hero-grid">
         <div className="inner-hero-copy">
           {eyebrow && (
@@ -92,7 +104,7 @@ export function PageHero({
           {actions && <div className="ed-btn-row ed-hero__actions">{actions}</div>}
           {children}
         </div>
-        {visual || <StudioArtwork kind={study} />}
+        {visual || <ProjectComputer page={pathname} />}
       </div>
       {meta && <div className="ed-hero__meta">{meta}</div>}
     </Sheet>
@@ -102,6 +114,7 @@ export function PageHero({
 export function LegalHero({ title, updated }: { title: string; updated: string }) {
   return (
     <Sheet className="legal-head" medium>
+      <InnerAmbient />
       <p className="studio-eyebrow">
         <span className="signal-rule" />
         Legal

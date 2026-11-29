@@ -270,7 +270,7 @@ const defaultContactContent: ContactContent = {
     description: "Have a project in mind? We'd love to hear about it. Reach out and let's discuss how we can help."
   },
   info: {
-    email: "hello@chronolyte.com",
+    email: "hello@chronolyteai.site",
     phone: CONTACT_PHONE_DISPLAY,
     response_time: "We typically respond within 24 hours"
   },

@@ -14,8 +14,8 @@ export function PrivacyPolicy() {
                 <p className="mb-4">
                   Chronolyte ("we," "us," or "our") respects your privacy and is committed to protecting
                   your personal data. This Privacy Policy explains how we collect, use, disclose, and
-                  safeguard your information when you visit our website
-                  <a href="https://chronolyte.com" className="hover:underline ml-1">https://chronolyte.com</a>
+                  safeguard your information when you visit our website{' '}
+                  <a href="https://www.chronolyteai.site" className="hover:underline ml-1">https://www.chronolyteai.site</a>{' '}
                   or use our services.
                 </p>
                 <p>
@@ -48,8 +48,8 @@ export function PrivacyPolicy() {
                   We do not directly collect or store your payment card details. All payment processing
                   is handled by our Merchant of Record, <strong>Paddle.com Market Limited</strong> ("Paddle").
                   When you make a purchase, Paddle collects and processes your payment information according
-                  to their privacy policy. Please review
-                  <a href="https://www.paddle.com/legal/privacy" className="hover:underline ml-1" target="_blank" rel="noopener noreferrer">Paddle's Privacy Policy</a>
+                  to their privacy policy. Please review{' '}
+                  <a href="https://www.paddle.com/legal/privacy" className="hover:underline ml-1" target="_blank" rel="noopener noreferrer">Paddle's Privacy Policy</a>{' '}
                   for details on how they handle your data.
                 </p>
               </section>
@@ -128,7 +128,7 @@ export function PrivacyPolicy() {
                   <li><strong>Right to Withdraw Consent:</strong> Withdraw consent at any time where processing is based on consent</li>
                 </ul>
                 <p className="mt-4">
-                  To exercise any of these rights, please contact us at privacy@chronolyte.com.
+                  To exercise any of these rights, please contact us at hello@chronolyteai.site.
                 </p>
               </section>
 
@@ -196,8 +196,8 @@ export function PrivacyPolicy() {
                   protection rights, please contact us:
                 </p>
                 <p>
-                  <strong >Email:</strong> privacy@chronolyte.com<br />
-                  <strong >Website:</strong> https://chronolyte.com
+                  <strong >Email:</strong> <a href="mailto:hello@chronolyteai.site">hello@chronolyteai.site</a><br />
+                  <strong >Website:</strong> <a href="https://www.chronolyteai.site">https://www.chronolyteai.site</a>
                 </p>
                 <p className="mt-4">
                   You also have the right to lodge a complaint with a supervisory authority if you

@@ -9,30 +9,9 @@ interface ScheduleCallProps {
 }
 
 const budgetsByService: Record<string, { label: string; value: number }[]> = {
-  website: [
-    { label: 'Starter Business Website', value: 600 },
-    { label: 'Pro Business Website', value: 950 },
-    { label: 'AI-Enhanced Website', value: 1400 },
-    { label: 'Custom Web Platform', value: 2500 }
-  ],
-  saas: [
-    { label: 'MVP SaaS Build', value: 3000 },
-    { label: 'Growth SaaS Platform', value: 6500 },
-    { label: 'Scale SaaS System', value: 9500 },
-    { label: 'Enterprise SaaS', value: 15000 }
-  ],
-  automation: [
-    { label: 'Basic Automation', value: 600 },
-    { label: 'Smart Automation', value: 1500 },
-    { label: 'Automation Suite', value: 3000 }
-  ],
-  'ai-tools': [
-    { label: 'AI Tool Starter', value: 900 },
-    { label: 'AI Tool Pro', value: 2500 },
-    { label: 'AI Tool Scale', value: 5000 },
-    { label: 'AI Tool Enterprise', value: 10000 }
-  ],
-  other: []
+  website: [{ label: 'Landing page or Starter website — from', value: 500 }],
+  saas: [{ label: 'SaaS prototype — from', value: 3000 }, { label: 'SaaS MVP — starting at', value: 10000 }],
+  automation: [], 'ai-tools': [], other: [],
 };
 
 const getMinBudget = (service: string): number => {
@@ -224,7 +203,7 @@ export function ScheduleCall({ isOpen, onClose }: ScheduleCallProps) {
             <div className="mb-8">
               <span className="text-cyan-400 text-sm font-semibold tracking-wider uppercase">Schedule Your</span>
               <h2 className="font-display text-3xl font-bold mt-2">
-                Free Consultation <span className="gradient-text">Call</span>
+                Free Consultation{' '}<span className="gradient-text">Call</span>
               </h2>
               <p className="text-white/60 mt-3">
                 Let's discuss your project and find the perfect solution for your needs.

@@ -23,7 +23,7 @@ const app = new Hono<{ Bindings: CloudflareEnv }>();
 
 // CORS Configuration
 app.use('*', cors({
-  origin: ['https://chronolyte.com', 'https://www.chronolyte.com', 'http://localhost:3000', 'http://localhost:5173'],
+  origin: ['https://chronolyteai.site', 'https://www.chronolyteai.site', 'http://localhost:3000', 'http://localhost:5173'],
   allowMethods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowHeaders: ['Content-Type', 'Authorization'],
   exposeHeaders: ['Content-Type'],

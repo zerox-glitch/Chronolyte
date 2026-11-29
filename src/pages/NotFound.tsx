@@ -1,3 +1,5 @@
+import { WorkPlate } from '../components/visual/WorkVisual';
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Compass, LifeBuoy, MapPin } from 'lucide-react';
 import { PageHero, Sheet, SectionHead } from '../components/editorial/EditorialPage';
@@ -12,6 +14,7 @@ const routes = [
 ];
 
 export function NotFound() {
+  useEffect(() => { document.title = 'Page not found | Chronolyte'; }, []);
   return (
     <>
       <PageHero
@@ -28,7 +31,7 @@ export function NotFound() {
         meta={
           <>
             <span><Compass /> Every public page is one click away</span>
-            <span><LifeBuoy /> Broken link? Email contact@chronolyte.com</span>
+            <span><LifeBuoy /> Broken link? Email hello@chronolyteai.site</span>
             <span><MapPin /> Working worldwide, remotely</span>
           </>
         }
@@ -41,6 +44,7 @@ export function NotFound() {
           title={<>Where most people <em>go next</em></>}
           lede="The pages clients ask for most often."
         />
+        <div className="work-inline"><WorkPlate /></div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {routes.map((route) => (
             <Link key={route.to} to={route.to} className="ed-card" style={{ textDecoration: 'none' }}>

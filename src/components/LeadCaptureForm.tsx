@@ -1,7 +1,8 @@
 import { useState } from 'react';
+import { SERVICE_OPTIONS } from '../data/serviceOptions';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Globe, Rocket, Smartphone, ShoppingCart, PenTool, RefreshCw, Users, HelpCircle,
+  Globe, HelpCircle,
   ArrowRight, ArrowLeft, Check, Loader2, PartyPopper, ShieldCheck, Clock, BookOpen
 } from 'lucide-react';
 
@@ -14,14 +15,8 @@ import {
  */
 
 const PROJECT_OPTIONS = [
-  { value: 'website', label: 'Website or landing page', icon: Globe },
-  { value: 'web-app-saas', label: 'Web app or SaaS product', icon: Rocket },
-  { value: 'mobile-app', label: 'Mobile app (iOS / Android)', icon: Smartphone },
-  { value: 'ecommerce', label: 'E-commerce store', icon: ShoppingCart },
-  { value: 'ui-ux', label: 'UI/UX design', icon: PenTool },
-  { value: 'redesign', label: 'Redesign or fix an existing site/app', icon: RefreshCw },
-  { value: 'hire-developers', label: 'Hire a developer or dev team', icon: Users },
-  { value: 'other', label: 'Something else / not sure yet', icon: HelpCircle }
+  ...SERVICE_OPTIONS.map(option => ({ ...option, icon: Globe })),
+  { value: 'other', label: 'Something else / not sure yet', icon: HelpCircle },
 ];
 
 const SERVICE_LABELS: Record<string, string> = Object.fromEntries(PROJECT_OPTIONS.map((o) => [o.value, o.label]));
@@ -182,7 +177,9 @@ export function LeadCaptureForm({ source = 'homepage-cta', eyebrow = 'Free proje
           {step === 0 && (
             <div>
               <p className="ed-copy" style={{ margin: '0 0 0.9rem', fontSize: '0.9rem' }}>Pick one or more — you can change this later.</p>
-              <div className="grid gap-2.5 sm:grid-cols-2">
+              {source === 'homepage-cta' && <p className="lead-scroll-hint" id="lead-services-hint">Scroll to see all options ↓</p>}
+              <div className={source === 'homepage-cta' ? 'lead-service-scroll' : undefined} role={source === 'homepage-cta' ? 'region' : undefined} aria-label={source === 'homepage-cta' ? 'Project options' : undefined} aria-describedby={source === 'homepage-cta' ? 'lead-services-hint' : undefined} tabIndex={source === 'homepage-cta' ? 0 : undefined}>
+              <div className="grid gap-2.5 sm:grid-cols-2 lead-service-grid">
                 {PROJECT_OPTIONS.map((opt) => {
                   const Icon = opt.icon;
                   const active = services.includes(opt.value);
@@ -200,6 +197,7 @@ export function LeadCaptureForm({ source = 'homepage-cta', eyebrow = 'Free proje
                     </button>
                   );
                 })}
+              </div>
               </div>
             </div>
           )}

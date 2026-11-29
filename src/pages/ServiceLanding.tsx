@@ -1,3 +1,4 @@
+import { ConceptScreen, RedesignComparison, WorkflowVisual, WorkPlate } from '../components/visual/WorkVisual';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, PhoneCall } from 'lucide-react';
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_TEL } from '../constants/siteContact.js';
@@ -88,14 +89,14 @@ export function ServiceLanding({ slug }: { slug: ServiceSlug }) {
           number="02 / 03"
           title={<>What your project <em>can include</em></>}
         />
-        <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: '0.55rem' }}>
+        <div className="service-visual"><ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: '0.55rem' }}>
           {entry.deliverables.map((item) => (
             <li key={item} className="ed-card" style={{ flexDirection: 'row', alignItems: 'flex-start', gap: '0.7rem', padding: '0.9rem 1.1rem' }}>
               <Check className="h-4 w-4" style={{ flex: 'none', marginTop: 3, color: 'var(--accent-ink)' }} />
               <span style={{ fontSize: '0.92rem', lineHeight: 1.6, color: 'var(--copy)' }}>{item}</span>
             </li>
           ))}
-        </ul>
+        </ul><div>{slug === 'ai-automation' ? <WorkflowVisual /> : slug === 'website-redesign' ? <RedesignComparison /> : slug === 'custom-software' ? <><ConceptScreen type="dashboard"/><p className="service-visual__caption">Illustrative dashboard concept · not client work</p></> : <WorkPlate />}</div></div>
       </Sheet>
 
       <Sheet tone="paper">
