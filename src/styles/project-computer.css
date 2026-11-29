@@ -1,14 +1,6 @@
 .project-computer{margin:1.7rem 0 0;max-width:460px}
 /* No outer box: the computer, tower and peripherals sit directly on the page. */
 .project-computer__scene{position:relative;isolation:isolate;min-width:0;aspect-ratio:1.23;overflow:visible}
-.project-computer__glow{position:absolute;inset:0 0 7%;z-index:-2;background:radial-gradient(ellipse at 51% 51%,#e45c2f5c 0%,#f5ac7735 32%,transparent 68%);pointer-events:none}
-.project-computer__orbit{position:absolute;left:41%;top:46%;width:72%;height:28%;border:1px solid #ef895861;border-radius:50%;transform:translate(-50%,-50%) rotate(-25deg);z-index:-1;pointer-events:none}
-.project-computer__orbit--two{width:59%;height:63%;border-style:dashed;border-color:#e8815252;transform:translate(-50%,-50%) rotate(39deg)}
-.project-computer__spark{position:absolute;color:#e96937;font-size:clamp(12px,1.5vw,21px);text-shadow:0 0 15px #f7945c99}.project-computer__spark--one{left:2%;top:11%}.project-computer__spark--two{right:12%;top:7%}
-.project-computer__machine{position:absolute;left:3%;top:5%;width:75%;z-index:2;filter:drop-shadow(0 11px 11px #4a2f2240)}
-.project-computer__case{position:relative;background:linear-gradient(125deg,#d6c3a8 0%,#ae9b81 45%,#796956 100%);border:1px solid #dfc8a9;border-radius:8px 8px 5px 5px;padding:4% 3.5% 0;box-shadow:inset 0 1px 1px #fff9,inset 0 -2px 3px #403427}
-.project-computer__camera{position:absolute;top:1.7%;left:50%;width:3px;height:3px;border-radius:50%;background:#312e28}
-.project-computer__screen{position:relative;overflow:hidden;background:#111613;border:2px solid #37352d;aspect-ratio:1.6;box-shadow:0 0 0 1px #685647}
 .project-computer__browser{height:14%;display:flex;justify-content:space-between;align-items:center;gap:1px;background:#252822;color:#f6c3a3;padding:0 4%;font:600 clamp(5px,.55vw,8px)/1 var(--mono);letter-spacing:.08em}
 .project-computer__browser>span:first-child{display:flex;gap:3px}.project-computer__browser i{height:3px;width:3px;border-radius:50%;background:#fa7951}
 .project-computer__screen-body{height:86%;position:relative;overflow:hidden;background:#111613;color:#fff7ec}
@@ -32,13 +24,6 @@
 .project-computer__intro-beam{position:absolute;top:50%;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#ff693d,#fff6df,#ff693d,transparent);box-shadow:0 0 13px 3px #ff5a2b;animation:computer-intro-beam 14s linear infinite}
 .project-computer__intro-ring{position:absolute;left:50%;top:50%;width:42%;aspect-ratio:1;border:1px solid #ff713a66;border-radius:50%;transform:translate(-50%,-50%);animation:computer-intro-ring 14s ease-out infinite}.project-computer__intro-ring--outer{width:67%;border-color:#ff713a3d}
 .project-computer__intro-progress{position:absolute;bottom:0;left:0;width:100%;height:2px;background:#ff693c;transform-origin:left;animation:computer-intro-progress 14s linear infinite}
-.project-computer__chin{height:clamp(12px,1.8vw,19px);display:grid;place-items:center;color:#ed7448;font-size:9px}.project-computer__stand{height:clamp(18px,3.4vw,39px);width:18%;margin:auto;background:linear-gradient(90deg,#8c7c68,#c2b094,#8c7d68);clip-path:polygon(23% 0,77% 0,100% 100%,0 100%)}.project-computer__foot{height:4px;width:38%;margin:auto;background:#a99880;border-radius:50% 50% 1px 1px}
-.project-computer__tower{position:absolute;right:2%;top:27%;height:55%;width:16%;z-index:1;background:linear-gradient(110deg,#d3c0a5,#a5947c 60%,#796a58);border:1px solid #c4b198;border-radius:5px;box-shadow:5px 9px 12px #4b30243b,inset 0 1px #fff9}
-.project-computer__tower-face{position:absolute;inset:5% 11%;border:1px solid #8d7b68;background:linear-gradient(150deg,#bca98e,#8a7964);border-radius:3px}.project-computer__tower-power{position:absolute;right:17%;top:8%;height:7px;width:7px;border:1px solid #e5a677;border-radius:50%;background:#ea622f;box-shadow:0 0 7px #f36029}.project-computer__tower-slot{position:absolute;top:27%;left:15%;right:15%;height:2px;background:#5f5144}.project-computer__tower-vents{position:absolute;bottom:12%;left:17%;right:17%;height:30%;opacity:.6;background:repeating-linear-gradient(0deg,#655447 0 1px,transparent 1px 4px)}.project-computer__tower-brand{position:absolute;top:42%;left:40%;color:#e87545;font-size:10px}
-.project-computer__keyboard{position:absolute;z-index:3;left:16%;bottom:7%;width:55%;height:9%;background:linear-gradient(#d4c2a7,#9f8c75);border:1px solid #ae9b83;border-radius:3px 3px 5px 5px;transform:perspective(160px) rotateX(24deg);box-shadow:0 5px 6px #4a30243d;padding:2% 3%}
-.project-computer__keys{height:64%;background:repeating-linear-gradient(90deg,transparent 0 6%,#796b5a 6% 7%),repeating-linear-gradient(0deg,#eee0c9 0 27%,#8c7965 27% 33%);opacity:.8}.project-computer__spacebar{width:32%;height:10%;background:#ead8bd;margin:2% auto 0;border:1px solid #9b8974}
-.project-computer__mouse{position:absolute;right:14%;bottom:7%;width:8%;height:10%;z-index:3;background:linear-gradient(120deg,#dbc8ad,#9d8a72);border:1px solid #a89178;border-radius:45% 45% 38% 38%;box-shadow:2px 5px 6px #4a30243d}.project-computer__mouse span{position:absolute;top:15%;left:48%;width:1px;height:22%;background:#8d725d}
-.project-computer__surface{position:absolute;bottom:7%;left:3%;right:2%;height:1px;background:linear-gradient(90deg,transparent,#a78e7c88,transparent)}
 .project-computer figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;margin-top:.5rem;font:600 9px/1.5 var(--mono);letter-spacing:.1em;color:var(--copy)}.project-computer figcaption span:last-child{letter-spacing:0;font-weight:400}
 .project-computer__scene :is(.project-computer__copy-track,.project-computer__scene-art,.project-computer__light,.project-computer__intro,.project-computer__intro-beam,.project-computer__intro-ring,.project-computer__intro-progress){animation-play-state:paused}
 .project-computer__scene[data-active='true'] :is(.project-computer__copy-track,.project-computer__scene-art,.project-computer__light,.project-computer__intro,.project-computer__intro-beam,.project-computer__intro-ring,.project-computer__intro-progress){animation-play-state:running}
@@ -54,3 +39,21 @@
 html[data-motion='paused'] .project-computer__scene :is(.project-computer__copy-track,.project-computer__scene-art,.project-computer__light,.project-computer__intro,.project-computer__intro-beam,.project-computer__intro-ring,.project-computer__intro-progress){animation:none!important}
 html[data-motion='paused'] .project-computer__scene-art--one{opacity:1}html[data-motion='paused'] :is(.project-computer__scene-art--two,.project-computer__scene-art--three,.project-computer__intro){opacity:0;visibility:hidden}
 @media(prefers-reduced-motion:reduce){.project-computer__scene :is(.project-computer__copy-track,.project-computer__scene-art,.project-computer__light,.project-computer__intro,.project-computer__intro-beam,.project-computer__intro-ring,.project-computer__intro-progress){animation:none!important}.project-computer__scene-art--one{opacity:1}.project-computer__scene-art--two,.project-computer__scene-art--three,.project-computer__intro{opacity:0;visibility:hidden}}
+/* A feathered illustrative render gives the workstation depth without a surrounding card. */
+.project-computer{max-width:500px}
+.project-computer__scene{aspect-ratio:3 / 2;isolation:isolate}
+.project-computer__art{position:absolute;inset:0;display:block;overflow:hidden;mask-image:radial-gradient(ellipse 78% 76% at 50% 50%,#000 59%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 78% 76% at 50% 50%,#000 59%,transparent 100%)}
+.project-computer__art img{display:block;width:100%;height:100%;object-fit:contain}
+.project-computer__ambient{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse at 76% 36%,#ff792830,transparent 30%),radial-gradient(ellipse at 29% 70%,#ed6b2720,transparent 37%);mask-image:radial-gradient(ellipse 78% 76% at 50% 50%,#000 59%,transparent 100%);animation:workstation-ambience 5s ease-in-out infinite;animation-play-state:paused}
+.project-computer__scene[data-active='true'] .project-computer__ambient{animation-play-state:running}
+.project-computer__screen{position:absolute;left:14.52%;top:17.97%;width:41.99%;height:44.82%;aspect-ratio:auto;border:0;box-shadow:none;transform-origin:0 0;background:#111613;overflow:hidden}
+.project-computer__browser{font-size:clamp(4px,.42vw,7px)}
+.project-computer__chapter small{font-size:clamp(4px,.43vw,7px)}
+.project-computer__chapter strong{font-size:clamp(10px,1.15vw,18px)}
+.project-computer__chapter p{font-size:clamp(5px,.48vw,8px)}
+.project-computer__screen-bottom{font-size:clamp(3px,.35vw,6px)}
+.project-computer__intro-brand .ed-brand__mark{width:clamp(13px,1.7vw,24px)}
+.project-computer__intro-brand strong{font-size:clamp(8px,1vw,15px)}
+@keyframes workstation-ambience{0%,100%{opacity:.55}50%{opacity:1}}
+html[data-motion='paused'] .project-computer__ambient{animation:none!important}
+@media(prefers-reduced-motion:reduce){.project-computer__ambient{animation:none!important}}

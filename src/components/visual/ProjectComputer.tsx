@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { BrandMark } from '../editorial/Brand';
 import { useActiveArt } from './FireArtwork';
 import '../../styles/project-computer.css';
@@ -5,19 +6,29 @@ import '../../styles/project-computer.css';
 /** An illustrated workstation; the live project form beside it remains independent. */
 export function ProjectComputer() {
   const { ref, active } = useActiveArt();
+  const [sceneWidth, setSceneWidth] = useState(0);
+  useEffect(() => {
+    const scene = ref.current;
+    if (!scene) return;
+    const measure = () => setSceneWidth(scene.clientWidth);
+    measure();
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure);
+    observer?.observe(scene);
+    window.addEventListener('resize', measure);
+    return () => { observer?.disconnect(); window.removeEventListener('resize', measure); };
+  }, [ref]);
+  // Project the live HTML display onto the angled monitor in the illustration.
+  const screenWidth = sceneWidth * (645 / 1536);
+  const perspective = screenWidth ? `matrix3d(1.2645, 0.0843, 0, ${0.2645 / screenWidth}, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)` : undefined;
   return (
     <figure className="project-computer">
       <div className="project-computer__scene" ref={ref} data-active={active ? 'true' : 'false'} aria-hidden="true">
-        <div className="project-computer__glow" />
-        <div className="project-computer__orbit project-computer__orbit--one" />
-        <div className="project-computer__orbit project-computer__orbit--two" />
-        <span className="project-computer__spark project-computer__spark--one">✳</span>
-        <span className="project-computer__spark project-computer__spark--two">✦</span>
-
-        <div className="project-computer__machine">
-          <div className="project-computer__case">
-            <div className="project-computer__camera" />
-            <div className="project-computer__screen">
+        <picture className="project-computer__art">
+          <source srcSet="/images/work/workstation-render-sm.webp 640w, /images/work/workstation-render.webp 1200w" sizes="(max-width: 700px) 92vw, 470px" type="image/webp" />
+          <img src="/images/work/workstation-render.webp" width="1200" height="800" alt="" loading="lazy" />
+        </picture>
+        <div className="project-computer__ambient" />
+        <div className="project-computer__screen" style={{ transform: perspective, opacity: sceneWidth ? 1 : 0 }}>
               <div className="project-computer__browser"><span><i/><i/><i/></span><b>CHRONOLYTE / STUDIO</b><span>✳</span></div>
               <div className="project-computer__screen-body">
                 <div className="project-computer__light" />
@@ -40,18 +51,10 @@ export function ProjectComputer() {
                 <span className="project-computer__intro-progress" />
               </div>
             </div>
-            <div className="project-computer__chin"><span>✳</span></div>
-          </div>
-          <div className="project-computer__stand"/><div className="project-computer__foot"/>
-        </div>
 
-        <div className="project-computer__tower"><div className="project-computer__tower-face"><span className="project-computer__tower-power"/><span className="project-computer__tower-slot"/><span className="project-computer__tower-vents"/><span className="project-computer__tower-brand">✳</span></div></div>
-        <div className="project-computer__keyboard"><div className="project-computer__keys"/><div className="project-computer__spacebar"/></div>
-        <div className="project-computer__mouse"><span/></div>
-        <div className="project-computer__surface" />
       </div>
-      <figcaption><span>FROM IDEA TO LAUNCH</span><span>Illustrative animation / Chronolyte</span></figcaption>
-      <span className="sr-only">An illustrated computer scrolls through ideas, design and launch, with an animated Chronolyte opening between sequences.</span>
+      <figcaption><span>FROM IDEA TO LAUNCH</span><span>Illustrative concept / Chronolyte</span></figcaption>
+      <span className="sr-only">An illustrative gaming workstation scrolls through ideas, design and launch, with an animated Chronolyte opening between sequences.</span>
     </figure>
   );
 }
