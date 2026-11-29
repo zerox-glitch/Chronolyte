@@ -364,6 +364,7 @@ function ServicesSection({ content }: { content: HomePageContent['services'] }) 
           </article>
         ))}
       </div>
+      <div className="ed-btn-row section-actions"><Link to="/services" className="ed-btn ed-btn--ghostOnDark">Explore all services, including AI & automation <ArrowRight size={16} /></Link></div>
     </Sheet>
   );
 }

@@ -76,7 +76,7 @@ const defaultContent: AboutContent = {
     headline: 'Born from a Vision to Bend Time',
     paragraphs: [
       'Chronolyte was founded with a singular mission: to harness the power of artificial intelligence to deliver exceptional digital solutions at unprecedented speeds. We saw an opportunity to transform how businesses approach digital transformation.',
-      'As a dedicated full-stack developer and AI specialist, we bring the agility and personalized attention of a boutique agency with the capabilities and expertise of a full-scale development team. Every project receives our complete focus, commitment, and strategic insight.',
+      'As a dedicated team of full-stack developers and AI specialists, we bring the agility and personalized attention of a boutique agency with the capabilities and expertise of a full-scale development team. Every project receives our complete focus, commitment, and strategic insight.',
       'We believe that the best digital experiences come from the perfect fusion of AI-powered efficiency and human creativity. That\'s the Chronolyte advantage—where cutting-edge technology meets masterful craftsmanship.'
     ],
     mission_title: 'Our Mission',

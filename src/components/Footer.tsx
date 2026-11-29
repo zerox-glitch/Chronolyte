@@ -11,7 +11,7 @@ const socialDefaults: Record<SocialKey, string> = {
   linkedin: '',
   github: '',
   facebook: '',
-  instagram: '',
+  instagram: 'https://www.instagram.com/chronolyte',
   youtube: '',
   whatsapp: CONTACT_WHATSAPP_URL
 };
@@ -29,9 +29,9 @@ const socialIcons: Record<SocialKey, ReactNode> = {
 export function Footer() {
   const [socialLinks, setSocialLinks] = useState<Record<SocialKey, string>>(socialDefaults);
   const [siteSettings, setSiteSettings] = useState({
-    contact_email: 'contact@chronolyte.com',
+    contact_email: 'hello@chronolyteai.site',
     contact_phone: CONTACT_PHONE_DISPLAY,
-    footer_copyright: '© 2026 Chronolyte. All rights reserved.',
+    footer_copyright: `© ${new Date().getFullYear()} Chronolyte. All rights reserved.`,
     footer_tagline: 'We bend time with AI.',
     footer_show_social: true
   });
@@ -143,14 +143,14 @@ export function Footer() {
           <span className="ed-footer__title" style={{ display: 'inline', marginRight: '0.6rem' }}>Guides</span>
           <Link to="/blog/best-website-development-service-for-small-business-on-a-budget">Choose a web designer</Link>
           {' · '}
-          <Link to="/blog/what-does-a-499-dollar-business-website-include">What a $499 website includes</Link>
+          <Link to="/blog/what-does-a-499-dollar-business-website-include">What a $500 website includes</Link>
           {' · '}
           <Link to="/blog/how-to-compare-fast-web-design-agencies">Compare fast web design agencies</Link>
         </p>
       </div>
 
       <div className="ed-footer__bottom">
-        <p>{siteSettings.footer_copyright}</p>
+        <p>{siteSettings.footer_copyright.replace(/©\s*\d{4}/, `© ${new Date().getFullYear()}`)}</p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.1rem' }}>
           <Link to="/terms">Terms</Link>
           <Link to="/privacy">Privacy</Link>

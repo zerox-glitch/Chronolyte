@@ -28,7 +28,7 @@ export function NotFound() {
         meta={
           <>
             <span><Compass /> Every public page is one click away</span>
-            <span><LifeBuoy /> Broken link? Email contact@chronolyte.com</span>
+            <span><LifeBuoy /> Broken link? Email hello@chronolyteai.site</span>
             <span><MapPin /> Working worldwide, remotely</span>
           </>
         }

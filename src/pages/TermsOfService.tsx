@@ -7,13 +7,13 @@ export function TermsOfService() {
       <LegalHero title="Terms of Service" updated="Last updated: February 7, 2026" />
 
       <Sheet tone="white">
-        <ReadingLayout docKey="TermsOfService" label="In this policy">
+        <ReadingLayout docKey="TermsOfService" label="In these terms">
           <div className="ed-prose legal-prose">
               <section>
                 <h2 className="text-2xl font-bold mb-4">1. Agreement to Terms</h2>
                 <p>
                   By accessing or using the services provided by Chronolyte ("we," "us," or "our") at
-                  <a href="https://chronolyte.com" className="hover:underline ml-1">https://chronolyte.com</a>,
+                  <a href="https://www.chronolyteai.site" className="hover:underline ml-1">https://www.chronolyteai.site</a>,
                   you agree to be bound by these Terms of Service. If you disagree with any part of these terms,
                   you may not access our services.
                 </p>
@@ -27,7 +27,6 @@ export function TermsOfService() {
                   <li>SaaS (Software as a Service) product development</li>
                   <li>AI tools and automation solutions</li>
                   <li>Digital services and consulting</li>
-                  <li>Subscription-based software services</li>
                 </ul>
                 <p className="mt-4">
                   We do not sell or ship physical products. All products and services are delivered digitally.
@@ -37,7 +36,7 @@ export function TermsOfService() {
               <section>
                 <h2 className="text-2xl font-bold mb-4">3. Payments and Billing</h2>
                 <p className="mb-4">
-                  All payments for Chronolyte services are processed by <strong>Paddle.com Market Limited</strong>
+                  All payments for Chronolyte services are processed by <strong>Paddle.com Market Limited</strong>{' '}
                   ("Paddle"), our Merchant of Record. This means:
                 </p>
                 <ul className="list-disc pl-6 space-y-2">
@@ -47,21 +46,15 @@ export function TermsOfService() {
                   <li>Your payment information is processed securely by Paddle, not Chronolyte</li>
                 </ul>
                 <p className="mt-4">
-                  By making a purchase, you also agree to Paddle's
-                  <a href="https://www.paddle.com/legal/terms" className="hover:underline ml-1" target="_blank" rel="noopener noreferrer">Terms of Use</a> and
+                  By making a purchase, you also agree to Paddle's{' '}
+                  <a href="https://www.paddle.com/legal/terms" className="hover:underline ml-1" target="_blank" rel="noopener noreferrer">Terms of Use</a>{' '}and{' '}
                   <a href="https://www.paddle.com/legal/privacy" className="hover:underline ml-1" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.
                 </p>
               </section>
 
               <section>
-                <h2 className="text-2xl font-bold mb-4">4. Subscriptions</h2>
-                <p className="mb-4">Some of our services are offered on a subscription basis:</p>
-                <ul className="list-disc pl-6 space-y-2">
-                  <li>Subscriptions automatically renew unless cancelled before the renewal date</li>
-                  <li>You may cancel your subscription at any time through your account dashboard or by contacting Paddle</li>
-                  <li>Cancellation takes effect at the end of the current billing period</li>
-                  <li>Paddle handles all subscription management and billing inquiries</li>
-                </ul>
+                <h2 className="text-2xl font-bold mb-4">4. Project Work</h2>
+                <p>Project scope, deliverables, timeline and price are agreed in a written proposal. Projects are generally paid 50% upfront and 50% on completion; milestone payments may be agreed for projects of $15,000 or more. Hourly developer hire is quoted separately.</p>
               </section>
 
               <section>
@@ -156,8 +149,8 @@ export function TermsOfService() {
                   If you have any questions about these Terms of Service, please contact us at:
                 </p>
                 <p className="mt-4">
-                  <strong >Email:</strong> legal@chronolyte.com<br />
-                  <strong >Website:</strong> https://chronolyte.com
+                  <strong >Email:</strong> <a href="mailto:hello@chronolyteai.site">hello@chronolyteai.site</a><br />
+                  <strong >Website:</strong> <a href="https://www.chronolyteai.site">https://www.chronolyteai.site</a>
                 </p>
               </section>
           </div>

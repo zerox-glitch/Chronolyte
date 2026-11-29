@@ -170,11 +170,11 @@ export function Pricing() {
     { question: 'What do you need from me to launch quickly?', answer: 'Your logo, text, service details, images, contact details, domain/hosting access and one person available to provide feedback. Deadlines begin once the agreed materials and approvals are ready.' },
     {
       question: "How long does it take to complete my project?",
-      answer: "Timeline varies by project complexity. Simple, pre-scoped landing pages may be delivered in 48 hours and eligible brochure websites within 7 days once materials and approvals are complete. Complex stores, AI tools, apps, and SaaS require an individual timeline. We provide a detailed timeline during the discovery phase."
+      answer: "Timeline varies by project complexity. Simple, pre-scoped landing pages may be delivered in 1 day and eligible Starter websites in 3–7 days once materials and approvals are complete. Complex stores, AI tools, apps, and SaaS require an individual timeline. We provide a detailed timeline during the discovery phase."
     },
     {
       question: "Do you offer revisions after launch?",
-      answer: "Yes! All projects include 14 days of free post-launch support. We also offer monthly maintenance plans starting at $200-500/month."
+      answer: "Yes! All projects include 14 days of free post-launch support. We also offer monthly maintenance plans from $99/month."
     },
     {
       question: "What tech stack do you use?",
@@ -182,8 +182,9 @@ export function Pricing() {
     },
     {
       question: "Can I upgrade my plan later?",
-      answer: "Absolutely! We design all projects with scalability in mind. You can start with a Starter plan and upgrade as your business grows."
+      answer: "Absolutely! We design all projects with scalability in mind. You can start with the Starter website and upgrade as your business grows."
     },
+    { question: "Can I get a refund?", answer: 'Full refund if you cancel before work starts. Once work begins, deposits are non-refundable. Incomplete work is refunded pro-rata. 14-day satisfaction guarantee on new purchases. Billing errors: contact us within 30 days.' },
     {
       question: "What's your payment structure?",
       answer: "We use a simple 50/50 model: 50% upfront to start, 50% upon completion. For larger projects ($15k+), we can discuss milestone-based payments."

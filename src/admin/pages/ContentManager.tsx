@@ -37,7 +37,7 @@ export function ContentManager() {
         { id: '2', section: 'hero', key: 'subtitle', value: 'Custom websites, SaaS, automations, and AI tools', type: 'textarea' },
         { id: '3', section: 'services', key: 'title', value: 'Our Services', type: 'text' },
         { id: '4', section: 'footer', key: 'company_name', value: 'Chronolyte', type: 'text' },
-        { id: '5', section: 'footer', key: 'email', value: 'hello@chronolyte.com', type: 'text' },
+        { id: '5', section: 'footer', key: 'email', value: 'hello@chronolyteai.site', type: 'text' },
       ];
       setContent(defaults);
       localStorage.setItem('website-content', JSON.stringify(defaults));

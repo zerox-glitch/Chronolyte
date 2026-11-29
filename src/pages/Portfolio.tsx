@@ -278,7 +278,7 @@ export function Portfolio() {
         </a></figure>}
         eyebrow="Selected work & experiments"
         title={<>Built with <em>curiosity.</em></>}
-        lede="QRWho is a product I built. The other clearly marked concept projects show how I approach thoughtful, useful digital experiences."
+        lede="QRWho is a product we built. The other clearly marked concept projects show how we approach thoughtful, useful digital experiences."
         actions={
           <>
             <Link to="/contact" className="ed-btn">Start a project <ArrowUpRight className="h-4 w-4" /></Link>

@@ -502,7 +502,7 @@ export function llmsTxt(blogs = []) {
     '- Phone: ' + CONTACT_PHONE_DISPLAY,
     '- Telephone link: ' + CONTACT_PHONE_E164,
     '- WhatsApp: ' + `https://wa.me/${CONTACT_PHONE_E164.replace(/\D/g, '')}`,
-    '- Email: contact@chronolyte.com'
+    '- Email: hello@chronolyteai.site'
   );
   return lines.join('\n');
 }

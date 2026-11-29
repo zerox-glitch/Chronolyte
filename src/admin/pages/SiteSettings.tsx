@@ -65,7 +65,7 @@ const defaultSettings: SiteSettingsData = {
   site_logo: '',
   favicon: '',
   
-  contact_email: 'contact@chronolyte.com',
+  contact_email: 'hello@chronolyteai.site',
   contact_phone: CONTACT_PHONE_DISPLAY,
   contact_phone_secondary: '',
   contact_address: '123 Business Street',

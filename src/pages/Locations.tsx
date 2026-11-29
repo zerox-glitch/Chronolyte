@@ -9,7 +9,7 @@ export function Locations() {
     <>
       <PageHero
         study="globe"
-        eyebrow="Remote nationwide service"
+        eyebrow="Remote service worldwide"
         title={<>Web design and development across the <em>United States.</em></>}
         lede="Chronolyte works remotely with businesses in all 50 states. We plan, design, build and support projects online, so you can work with our team from a major metro, a smaller city or a surrounding community. The cities below are examples — not a limit on where we work — and do not imply a local office in each place."
         actions={

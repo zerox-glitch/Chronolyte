@@ -93,7 +93,7 @@ const defaultContent: FAQContent = {
         { question: 'How much do your services cost?', answer: 'Current website, software and automation packages are listed on our pricing page. Request a written quote for your project.' },
         { question: 'What payment methods do you accept?', answer: 'We accept all major credit cards, PayPal, and other payment methods through our secure payment processor.' },
         { question: 'Do you offer payment plans?', answer: 'Yes, for larger projects we offer milestone-based payment plans.' },
-        { question: 'Can I get a refund?', answer: 'We offer a 14-day satisfaction guarantee for new purchases. Please review our Refund Policy for details.' }
+        { question: 'Can I get a refund?', answer: 'Full refund if you cancel before work starts. Once work begins, deposits are non-refundable. Incomplete work is refunded pro-rata. 14-day satisfaction guarantee on new purchases. Billing errors: contact us within 30 days.' }
       ]
     }
   ],
@@ -138,7 +138,7 @@ export function FAQ() {
     ...category,
     faqs: category.faqs.map(faq => {
       const pricingQuestion = /how much|pricing|prices|how much do.*cost|what does.*cost|cost of/i.test(faq.question);
-      return pricingQuestion ? { ...faq, answer: planSummary } : faq;
+      return /refund/i.test(faq.question) ? { ...faq, answer: 'Full refund if you cancel before work starts. Once work begins, deposits are non-refundable. Incomplete work is refunded pro-rata. 14-day satisfaction guarantee on new purchases. Billing errors: contact us within 30 days.' } : pricingQuestion ? { ...faq, answer: planSummary } : faq;
     })
   }));
 

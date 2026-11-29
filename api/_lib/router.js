@@ -548,7 +548,7 @@ async function handleProjectRequests({ req, res, method, url, store, admin }) {
     if (search) {
       list = list.filter((r) => [r.full_name, r.email, r.company_name, r.reference_number, r.project_description].some((v) => (v || '').toLowerCase().includes(search)));
     }
-    list.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+    list.sort((a, b) => (new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime()) || String(a.slug || a.id).localeCompare(String(b.slug || b.id)));
     return ok(res, { requests: list, total: list.length });
   }
 
@@ -921,7 +921,7 @@ async function handleBlogs({ req, res, method, url, store, admin, pathname }) {
       const guide = bySlug.get(post.slug);
       return guide ? { ...post, featured_image: guide.featured_image, featured_image_alt: guide.featured_image_alt, cover_image: guide.featured_image } : post;
     });
-    const all = [...hydrated, ...editorial].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+    const all = [...hydrated, ...editorial].sort((a, b) => (new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime()) || String(a.slug || a.id).localeCompare(String(b.slug || b.id)));
     const published = all.filter((b) => b.status === 'published');
 
     if (action === 'get' || (id && !/^\d+$/.test(String(id)))) {
@@ -1295,7 +1295,7 @@ async function handleFormSettings({ req, res, method, url, store, admin }) {
       homepage_form_enabled: true,
       contact_form_enabled: true,
       success_message: "Thanks! We'll reach out within 24 hours.",
-      notification_email: 'admin@chronolyte.com'
+      notification_email: 'hello@chronolyteai.site'
     });
   }
   if (method === 'POST' || action === 'save') {
@@ -1434,7 +1434,7 @@ async function serveSeoPage({ req, res, url, store, pathname }) {
   if (sub === '/blog' && !noIndex) {
     const posts = (await store.records.list('blogs'))
       .filter((post) => post.status === 'published')
-      .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      .sort((a, b) => (new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime()) || String(a.slug || a.id).localeCompare(String(b.slug || b.id)));
     const meta = routeMeta('/blog');
     const ssr = `<main><h1>Web design, development, and product-building guides</h1><p>Practical articles about budgets, scope, hiring, and launching digital products.</p><ol>${posts.slice(0, 100).map((post) => `<li><article><h2><a href="${SITE_URL}/blog/${encodeURIComponent(post.slug)}">${escapeHtml(post.title)}</a></h2><p>${escapeHtml(post.excerpt || '')}</p><p>${escapeHtml(post.category || 'Guide')}</p></article></li>`).join('')}</ol></main>`;
     const html = injectSeo(shell, {
@@ -1456,7 +1456,7 @@ async function serveSeoPage({ req, res, url, store, pathname }) {
 
   if (blogMatch && !noIndex) {
     const slug = decodeURIComponent(blogMatch[1]);
-    const post = (await store.records.list('blogs')).find((b) => b.slug === slug && b.status === 'published');
+    const post = (await store.records.list('blogs')).find((b) => b.slug === slug && b.status === 'published') || [...growthGuides(), ...answerGuides()].find((b) => b.slug === slug && b.status === 'published');
     if (post) {
       const plain = stripHtml(post.content || '');
       const blogTitle = post.seo_title || post.meta_title || `${post.title} | Chronolyte`;

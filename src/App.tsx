@@ -13,6 +13,7 @@ import { Analytics } from '@vercel/analytics/react';
 import { MainSite } from './MainSite';
 import { NotFound } from './pages/NotFound';
 import { EditorialPage } from './components/editorial/EditorialPage';
+import { routeMeta } from '../seo/engine.js';
 const Services = lazy(() => import('./pages/Services').then((m) => ({ default: m.Services })));
 const Pricing = lazy(() => import('./pages/Pricing').then((m) => ({ default: m.Pricing })));
 const About = lazy(() => import('./pages/About').then((m) => ({ default: m.About })));
@@ -44,6 +45,9 @@ function RoutePosition() {
   const { pathname, hash } = useLocation();
   const navigation = useNavigationType();
   useLayoutEffect(() => {
+    if (!pathname.startsWith('/blog/')) document.title = routeMeta(pathname)?.title || 'Page not found | Chronolyte';
+  }, [pathname]);
+  useLayoutEffect(() => {
     if (hash) {
       // An entry URL can point into a lazy route or CMS-loaded section. Wait for
       // that target rather than scrolling a loading indicator or losing the hash.
@@ -73,9 +77,8 @@ function PublicPage({ children }: { children: React.ReactNode }) {
     <EditorialPage>
       <Suspense
         fallback={
-          <div className="route-loading" role="status">
-            <span className="ed-loading-dot" />
-            Loading…
+          <div className="route-skeleton" role="status" aria-label="Loading page">
+            <div className="route-skeleton__label"/><div className="route-skeleton__title"/><div className="route-skeleton__title route-skeleton__title--short"/><div className="route-skeleton__copy"/><div className="route-skeleton__copy route-skeleton__copy--short"/>
           </div>
         }
       >

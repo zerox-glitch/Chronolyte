@@ -3,6 +3,7 @@ import { StudioCover } from '../components/editorial/StudioCover';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BookOpen, CalendarDays, Clock3, Eye } from 'lucide-react';
+import { NotFound } from './NotFound';
 import { InnerAmbient, Sheet } from '../components/editorial/EditorialPage';
 import { BlogRecord, formatBlogDate, normalizeBlog } from '../utils/blog';
 
@@ -32,18 +33,21 @@ export function BlogPost() {
   const [relatedBlogs, setRelatedBlogs] = useState<BlogRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     const fetchBlog = async () => {
       setLoading(true);
       setError('');
+      setNotFound(false);
       setBlog(null);
       setRelatedBlogs([]);
       window.scrollTo({ top: 0, behavior: 'auto' });
 
       try {
         const response = await fetch(`/api/blogs.php?action=get&slug=${encodeURIComponent(slug || '')}`);
+        if (response.status === 404) { if (!cancelled) setNotFound(true); return; }
         const data = await response.json() as BlogPostResponse;
         if (!response.ok || !data.success || !data.data) {
           throw new Error(data.message || 'This guide may have moved or no longer exists.');
@@ -145,6 +149,8 @@ export function BlogPost() {
     return () => { cancelled = true; };
   }, [slug]);
 
+  if (!loading && notFound) return <NotFound />;
+
   return (
     <>
       {loading ? (
@@ -176,7 +182,8 @@ export function BlogPost() {
         </Sheet>
       ) : (
         <>
-          <Sheet tone="paper">
+          <Sheet tone="paper" className="guide-ambient">
+            <InnerAmbient />
             <nav aria-label="Breadcrumb" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.45rem', marginBottom: '1.4rem', fontSize: '0.8rem', color: 'var(--muted)' }}>
               <Link to="/" className="ed-link" style={{ textDecoration: 'none' }}>Home</Link>
               <span aria-hidden="true">/</span>
@@ -199,7 +206,7 @@ export function BlogPost() {
                   <span style={{ fontWeight: 700, color: 'var(--text)' }}>By {blog.author_name}</span>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><CalendarDays className="h-4 w-4" /> {formatBlogDate(blog.published_at, { year: 'numeric', month: 'long', day: 'numeric' })}</span>
                   {blog.reading_time > 0 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><Clock3 className="h-4 w-4" /> {blog.reading_time} min read</span>}
-                  {blog.view_count > 0 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><Eye className="h-4 w-4" /> {blog.view_count.toLocaleString()} views</span>}
+                  {blog.view_count >= 100 && <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><Eye className="h-4 w-4" /> {blog.view_count.toLocaleString()} {blog.view_count === 1 ? 'view' : 'views'}</span>}
                 </div>
               </header>
 

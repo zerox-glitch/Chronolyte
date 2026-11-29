@@ -17,7 +17,7 @@ export function Industries() {
         actions={
           <>
             <Link to="/contact" className="ed-btn">Get a free project plan <ArrowRight className="h-4 w-4" /></Link>
-            <Link to="/locations" className="ed-btn ed-btn--ghost"><Globe2 className="h-4 w-4" /> Nationwide service areas</Link>
+            <Link to="/locations" className="ed-btn ed-btn--ghost"><Globe2 className="h-4 w-4" /> Service areas worldwide</Link>
           </>
         }
         meta={
