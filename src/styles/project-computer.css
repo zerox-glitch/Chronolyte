@@ -57,13 +57,17 @@ html[data-motion='paused'] .project-computer__scene-art--one{opacity:1}html[data
 @keyframes workstation-ambience{0%,100%{opacity:.55}50%{opacity:1}}
 html[data-motion='paused'] .project-computer__ambient{animation:none!important}
 @media(prefers-reduced-motion:reduce){.project-computer__ambient{animation:none!important}}
-/* A wandering glint invites attention without turning the workstation into a box. */
-.project-computer__light-trace{position:absolute;inset:-2%;width:104%;height:104%;overflow:visible;z-index:4;pointer-events:none;fill:none}
-.project-computer__trace-guide{stroke:#e76a36;stroke-width:1;stroke-dasharray:1 4;opacity:.25}
-.project-computer__trace-glow,.project-computer__trace-core{stroke-linecap:round;stroke-dasharray:7 93;animation:workstation-trace 7s linear infinite;animation-play-state:paused}
-.project-computer__trace-glow{stroke:#ff743b;stroke-width:4;opacity:.8;filter:drop-shadow(0 0 5px #ff622c) drop-shadow(0 0 9px #ff803f)}
-.project-computer__trace-core{stroke:#fff1d8;stroke-width:1.6;opacity:.95}
-.project-computer__scene[data-active='true'] :is(.project-computer__trace-glow,.project-computer__trace-core){animation-play-state:running}
-@keyframes workstation-trace{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
-html[data-motion='paused'] :is(.project-computer__trace-glow,.project-computer__trace-core){animation:none!important;opacity:.22}
-@media(prefers-reduced-motion:reduce){.project-computer__trace-glow,.project-computer__trace-core{animation:none!important;opacity:.22}}
+/* Light blooms follow the actual fans inside the illustrated tower. */
+.project-computer__fan-lights{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;overflow:hidden;clip-path:polygon(59% 25%,80% 25%,80% 64%,59% 64%)}
+.project-computer__fan{position:absolute;width:7%;height:13%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,transparent 14%,#ffb13d70 28%,#ff541b9c 43%,#ff501c35 61%,transparent 75%);filter:blur(2px);animation:fan-ember 4.8s ease-in-out infinite;animation-play-state:paused}
+.project-computer__fan::after{content:'';position:absolute;inset:-15%;border-radius:50%;background:radial-gradient(ellipse,transparent 17%,#9ce67a88 34%,#60b84844 48%,transparent 70%);animation:fan-green 8s ease-in-out infinite;animation-play-state:inherit}
+.project-computer__fan--rear{left:62.35%;top:33.5%}
+.project-computer__fan--top{left:79%;top:32.8%;animation-delay:-1s}
+.project-computer__fan--middle{left:79%;top:45%;animation-delay:-2.2s}
+.project-computer__fan--bottom{left:79%;top:57%;animation-delay:-3.3s}
+.project-computer__scene[data-active='true'] .project-computer__fan{animation-play-state:running}
+@keyframes fan-ember{0%,100%{opacity:.28}45%{opacity:.95}70%{opacity:.5}}
+@keyframes fan-green{0%,15%,100%{opacity:0}40%{opacity:.65}60%{opacity:.15}80%{opacity:.5}}
+html[data-motion='paused'] .project-computer__fan,html[data-motion='paused'] .project-computer__fan::after{animation:none!important}
+html[data-motion='paused'] .project-computer__fan{opacity:.35}html[data-motion='paused'] .project-computer__fan::after{opacity:0}
+@media(prefers-reduced-motion:reduce){.project-computer__fan,.project-computer__fan::after{animation:none!important}.project-computer__fan{opacity:.35}.project-computer__fan::after{opacity:0}}
