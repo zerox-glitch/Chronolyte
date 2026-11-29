@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { BrandMark } from '../editorial/Brand';
-import { useActiveArt } from './FireArtwork';
+import { FireArtwork, useActiveArt } from './FireArtwork';
 import '../../styles/project-computer.css';
 
 /** An illustrated workstation; the live project form beside it remains independent. */
@@ -24,10 +24,12 @@ export function ProjectComputer() {
     <figure className="project-computer">
       <div className="project-computer__scene" ref={ref} data-active={active ? 'true' : 'false'} aria-hidden="true">
         <div className="project-computer__backlight" />
-        <svg className="project-computer__side-energy" viewBox="0 0 1000 667" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <g className="project-computer__energy-flow"><path d="M 3 130 C 80 160 20 221 88 267 M 0 386 C 65 370 49 446 107 470 M 903 126 C 970 156 939 197 1000 225 M 921 415 C 969 397 965 466 1000 492"/><path d="M 8 204 C 60 225 25 290 73 321 M 939 266 C 987 295 956 340 1000 365"/></g>
-          <g className="project-computer__energy-sparks"><circle cx="42" cy="190" r="4"/><circle cx="66" cy="300" r="3"/><circle cx="53" cy="428" r="4"/><circle cx="966" cy="181" r="4"/><circle cx="977" cy="330" r="3"/><circle cx="958" cy="450" r="4"/></g>
-        </svg>
+        <div className="project-computer__matrix" aria-hidden="true">
+          <FireArtwork variant="hero" />
+          <svg className="project-computer__streams" viewBox="0 0 600 400" preserveAspectRatio="none" focusable="false">
+            {Array.from({ length: 16 }, (_, i) => <path key={i} d={`M -60 ${20 + i * 24} C 100 ${-35 + i * 24}, 200 ${95 + i * 20}, 340 ${30 + i * 23} S 540 ${-10 + i * 25}, 660 ${30 + i * 24}`} />)}
+          </svg>
+        </div>
         <picture className="project-computer__art">
           <source srcSet="/images/work/workstation-render-sm.webp 640w, /images/work/workstation-render.webp 1200w" sizes="(max-width: 700px) 92vw, 470px" type="image/webp" />
           <img src="/images/work/workstation-render.webp" width="1200" height="800" alt="" loading="lazy" />
@@ -56,6 +58,7 @@ export function ProjectComputer() {
                 <span className="project-computer__intro-progress" />
               </div>
             </div>
+        <div className="project-computer__peripheral-lights"><i className="project-computer__keyboard-light"/><i className="project-computer__mouse-light"/></div>
         <div className="project-computer__fan-lights">
           <span className="project-computer__fan project-computer__fan--rear" />
           <span className="project-computer__fan project-computer__fan--top" />
