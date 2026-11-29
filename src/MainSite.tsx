@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -261,7 +262,7 @@ function Hero({ content }: { content: HomePageContent['hero'] }) {
             Chronolyte / Independent digital studio
           </p>
           <h1 id="home-title" className="studio-headline" aria-label={`${content.headline_1} ${content.headline_2}. Websites, mobile and web apps, SaaS, AI and automation built around your vision.`}>
-            <span className="studio-headline__visual" aria-hidden="true"><span key={headlineIndex} className={`studio-headline__message ${headlineIndex ? 'studio-headline__message--alternate' : ''}`}><span>{headlines[headlineIndex][0]}</span><em>{headlines[headlineIndex][1]}</em></span></span>
+            <span className="studio-headline__visual" aria-hidden="true"><AnimatePresence initial={false} mode="popLayout"><motion.span key={headlineIndex} className={`studio-headline__message ${headlineIndex ? 'studio-headline__message--alternate' : ''}`} initial={{ x: '28%', opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: '-28%', opacity: 0 }} transition={{ duration: .55, ease: 'easeInOut' }}><span>{headlines[headlineIndex][0]}</span><em>{headlines[headlineIndex][1]}</em></motion.span></AnimatePresence></span>
           </h1>
           <p className="studio-intro">{intro}</p>
           <div className="ed-btn-row studio-hero__actions">

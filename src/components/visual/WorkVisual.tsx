@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { FireArtwork } from './FireArtwork';
+import { FireArtwork, useActiveArt } from './FireArtwork';
 import '../../styles/work-visuals.css';
 
 /** Editorial concept art, never presented as delivered client work. */
@@ -19,8 +20,30 @@ export function ConceptScreen({ type = 'dashboard', compact = false }: { type?: 
   </div>;
 }
 
+const heroCardMessages = [
+  { kicker: 'FOR WHAT COMES NEXT', first: 'YOUR NEXT', accent: 'BIG IDEA.', detail: 'Thoughtfully designed. Built to move.' },
+  { kicker: 'DESIGNED TO CONNECT', first: 'STAND OUT', accent: 'ONLINE.', detail: 'Websites made to bring your brand to life.' },
+  { kicker: 'FROM IDEA TO PRODUCT', first: 'YOUR VISION.', accent: 'MADE REAL.', detail: 'Apps and SaaS built around your goals.' },
+  { kicker: 'MAKE ROOM FOR MORE', first: 'SMARTER WORK', accent: 'STARTS HERE.', detail: 'Explore AI and automation for your team.' },
+  { kicker: 'LET’S BUILD TOGETHER', first: 'FROM VISION', accent: 'TO LAUNCH.', detail: 'Let’s shape your next project together.' },
+];
 export function HomeHeroCard() {
-  return <div className="hero-fire-card"><FireArtwork variant="hero"/><div className="hero-fire-card__top"><span>✳ CHRONOLYTE / DIGITAL STUDIO</span><span>DESIGN STUDY — 01</span></div><div className="hero-fire-card__copy"><span>FOR WHAT COMES NEXT</span><strong>YOUR NEXT<br/><em>BIG IDEA.</em></strong><p>Thoughtfully designed. Built to move.</p></div><div className="hero-fire-card__bottom"><span>DESIGN&nbsp; / &nbsp;DEVELOPMENT&nbsp; / &nbsp;AI</span><span>✳</span></div></div>;
+  const { ref, active } = useActiveArt();
+  const [index, setIndex] = useState(0);
+  const [hovered, setHovered] = useState(false);
+  useEffect(() => {
+    if (!active || hovered) return;
+    const timer = window.setInterval(() => setIndex(value => (value + 1) % heroCardMessages.length), 6000);
+    return () => window.clearInterval(timer);
+  }, [active, hovered]);
+  const message = heroCardMessages[index];
+  return <div className="hero-fire-card" ref={ref} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
+    <FireArtwork variant="hero"/>
+    <div className="hero-fire-card__top"><span>✳ CHRONOLYTE / DIGITAL STUDIO</span><span>DESIGN STUDY — 01</span></div>
+    <span className="sr-only">From your next big idea to launch: websites, apps, SaaS and AI automation designed around your goals.</span>
+    <div className="hero-fire-card__copy-window" aria-hidden="true"><AnimatePresence initial={false} mode="popLayout"><motion.div key={index} className="hero-fire-card__copy" initial={{ x: '28%', opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: '-28%', opacity: 0 }} transition={{ duration: .55, ease: 'easeInOut' }}><span>{message.kicker}</span><strong>{message.first}<br/><em>{message.accent}</em></strong><p>{message.detail}</p></motion.div></AnimatePresence></div>
+    <div className="hero-fire-card__bottom"><span>DESIGN&nbsp; / &nbsp;DEVELOPMENT&nbsp; / &nbsp;AI</span><span>✳</span></div>
+  </div>;
 }
 
 export function WebsiteCapture({ variant = 'home', eager = false }: { variant?: 'home' | 'services'; eager?: boolean }) {

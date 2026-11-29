@@ -46,8 +46,6 @@ html[data-motion='paused'] .ed-home *,html[data-motion='paused'] .ed-home *:befo
 .studio-headline__message,.studio-headline__message > span,.studio-headline__message > em{display:block}
 .studio-headline__message > span{max-width:5.45em;white-space:pre-line}
 .studio-headline__message > em{color:#ff7148}
-html:not([data-motion='paused']) .studio-headline__message{animation:headline-ignite .55s ease-out both}
-@keyframes headline-ignite{from{opacity:.55;transform:translateY(6px);filter:blur(1px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
-@media(prefers-reduced-motion:reduce){.studio-headline__message{animation:none!important}}
+.ed-home .studio-headline__visual{position:relative;overflow:hidden}
 
 .studio-headline__message--alternate{font-size:.82em;line-height:1.02}
