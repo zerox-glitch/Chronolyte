@@ -104,3 +104,10 @@ html[data-motion='paused'] .project-computer__peripheral-lights i{animation:none
 .inner-hero-grid > .project-computer{width:100%;max-width:550px;margin:0;justify-self:end}
 @media(max-width:760px){.inner-hero-grid > .project-computer{justify-self:center}}
 .article-spread > .project-computer{width:100%;max-width:550px;margin:0;align-self:center}
+/* Give the interior workstation more of the hero without scaling its parts independently. */
+@media(min-width:761px){
+  .inner-hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px)}
+  .inner-hero-grid > .project-computer{max-width:650px}
+}
+@media(min-width:901px){.article-spread{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px)}.article-spread > .project-computer{max-width:650px}}
+@media(max-width:760px){.inner-hero-grid > .project-computer,.article-spread > .project-computer{width:min(106%,calc(100vw - 16px));max-width:550px;justify-self:center}}
