@@ -1,5 +1,6 @@
 import { lazy, Suspense, useLayoutEffect } from 'react';
 import { MotionPreferences } from './components/editorial/MotionPreferences';
+import { InstallApp } from './components/InstallApp';
 import {
   BrowserRouter,
   Routes,
@@ -307,6 +308,7 @@ export function App() {
             }
           />
         </Routes>
+        <InstallApp />
         {import.meta.env.PROD && import.meta.env.VERCEL_INSIGHTS && <Analytics />}
       </MotionPreferences>
     </BrowserRouter>

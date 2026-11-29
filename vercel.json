@@ -24,24 +24,28 @@
     { "source": "/blog", "destination": "/api/handler?__ns=page/blog" },
     { "source": "/blog/category/:category", "destination": "/api/handler?__ns=page/blog/category&__orig=:category" },
     { "source": "/blog/:__orig([^/]+)", "destination": "/api/handler?__ns=page/blog&__orig=:__orig" },
-    { "source": "/((?!api/|uploads/|assets/|images/|favicon\\.svg|favicon\\.ico|og-image\\.png|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|site\\.webmanifest|browserconfig\\.xml).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|uploads/|assets/|images/|favicon\\.svg|favicon\\.ico|og-image\\.png|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|site\\.webmanifest|sw\\.js|browserconfig\\.xml).*)", "destination": "/index.html" }
   ],
   "headers": [
+    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }] },
     {
       "source": "/admin/(.*)",
       "headers": [
+    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }] },
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]
     },
     {
       "source": "/assets/(.*)",
       "headers": [
+    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }] },
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]
     },
     {
       "source": "/(.*)",
       "headers": [
+    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }] },
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
       ]

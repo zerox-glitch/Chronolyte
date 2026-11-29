@@ -1,11 +1,10 @@
 {
-  "name": "Chronolyte - Elite AI Agency & Solutions",
+  "name": "Chronolyte",
   "short_name": "Chronolyte",
-  "description": "Premium AI agency specializing in custom SaaS, high-end websites, AI automation systems, and custom AI solutions.",
+  "description": "Websites, apps and automation built around your goals.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#f7f7f1",
   "theme_color": "#f7f7f1",
   "icons": [
@@ -32,12 +31,6 @@
     "business",
     "productivity"
   ],
-  "screenshots": [
-    {
-      "src": "/images/brand/home-540.webp",
-      "sizes": "540x720",
-      "type": "image/webp",
-      "form_factor": "narrow"
-    }
-  ]
+  "id": "/",
+  "screenshots": []
 }

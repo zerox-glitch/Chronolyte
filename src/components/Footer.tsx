@@ -1,4 +1,5 @@
 import { MotionSwitch } from './editorial/MotionPreferences';
+import { InstallAppLink } from './InstallApp';
 import { useState, useEffect, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { BrandMark, BrandWordmark } from './editorial/Brand';
@@ -116,6 +117,7 @@ export function Footer() {
             <li><Link className="ed-footer__link" to="/locations">Locations</Link></li>
             <li><Link className="ed-footer__link" to="/blog">Guides</Link></li>
             <li><Link className="ed-footer__link" to="/faq">FAQ</Link></li>
+            <li><InstallAppLink /></li>
           </ul>
         </div>
 
