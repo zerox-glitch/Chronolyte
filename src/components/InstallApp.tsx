@@ -53,11 +53,11 @@ export function InstallApp() {
   if (!open && (!ready || dismissed || (!prompt && !ios))) return null;
   return <aside className="install-app" aria-label="Install Chronolyte">
     <button type="button" className="install-app__close" aria-label="Dismiss install option" onClick={dismiss}><X size={16}/></button>
-    {!open ? <button type="button" className="install-app__trigger" onClick={event => { previousFocus.current = event.currentTarget; setOpen(true); }}><Download size={17}/> Add Chronolyte to your device</button> : <div className="install-app__content">
+    <div className="install-app__content">
       <strong ref={panelHeading} tabIndex={-1}>Keep Chronolyte close</strong>
-      <p>Install the website for quick access from your home screen. An internet connection is needed.</p>
-      {prompt ? <button type="button" className="install-app__action" onClick={install}><Download size={16}/> Install app</button> : ios ? <p className="install-app__help">In your browser, tap Share, then choose <b>Add to Home Screen</b>. You may need to scroll the menu.</p> : <p className="install-app__help">Open your browser’s menu and look for <b>Install app</b> or <b>Add to home screen</b>, if supported.</p>}
-    </div>}
+      <p>Add Chronolyte to your device for quick access anytime. An internet connection is needed.</p>
+      {prompt ? <button type="button" className="install-app__action" onClick={install}><Download size={16}/> Install Chronolyte</button> : !open ? <button type="button" className="install-app__action" onClick={event => { previousFocus.current = event.currentTarget; setOpen(true); }}><Download size={16}/> Install Chronolyte</button> : ios ? <p className="install-app__help">In your browser, tap Share, then choose <b>Add to Home Screen</b>. You may need to scroll the menu.</p> : <p className="install-app__help">Open your browser’s menu and look for <b>Install app</b> or <b>Add to home screen</b>, if supported.</p>}
+    </div>
   </aside>;
 }
 
@@ -71,5 +71,5 @@ export function InstallAppLink() {
     return () => window.removeEventListener('appinstalled', onInstalled);
   }, []);
   if (installed) return null;
-  return <button type="button" className="install-app__footer-link" onClick={() => window.dispatchEvent(new Event('chronolyte:install'))}>Install website as app</button>;
+  return <button type="button" className="install-app__footer-link" onClick={() => window.dispatchEvent(new Event('chronolyte:install'))}><Download size={14}/> Install Chronolyte</button>;
 }
