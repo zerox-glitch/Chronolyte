@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { BrandMark } from '../editorial/Brand';
-import { FireArtwork, useActiveArt } from './FireArtwork';
+import { useActiveArt } from './FireArtwork';
 import '../../styles/project-computer.css';
 
 /** An illustrated workstation; the live project form beside it remains independent. */
@@ -25,10 +25,9 @@ export function ProjectComputer() {
       <div className="project-computer__scene" ref={ref} data-active={active ? 'true' : 'false'} aria-hidden="true">
         <div className="project-computer__backlight" />
         <div className="project-computer__matrix" aria-hidden="true">
-          <FireArtwork variant="hero" />
-          <svg className="project-computer__streams" viewBox="0 0 600 400" preserveAspectRatio="none" focusable="false">
-            {Array.from({ length: 16 }, (_, i) => <path key={i} d={`M -60 ${20 + i * 24} C 100 ${-35 + i * 24}, 200 ${95 + i * 20}, 340 ${30 + i * 23} S 540 ${-10 + i * 25}, 660 ${30 + i * 24}`} />)}
-          </svg>
+          {['left', 'right'].map(side => <div key={side} className={`project-computer__matrix-side project-computer__matrix-side--${side}`}>
+            {Array.from({ length: 4 }, (_, i) => <span key={i} style={{ left: `${i * 25}%`, animationDelay: `${-i * 1.15}s` }}>01 ✳ 10 01 11 ✳ 00 10 01 ✳ 11 00 10 ✳ 01 11</span>)}
+          </div>)}
         </div>
         <picture className="project-computer__art">
           <source srcSet="/images/work/workstation-render-sm.webp 640w, /images/work/workstation-render.webp 1200w" sizes="(max-width: 700px) 92vw, 470px" type="image/webp" />
