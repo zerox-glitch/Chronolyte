@@ -177,7 +177,9 @@ export function LeadCaptureForm({ source = 'homepage-cta', eyebrow = 'Free proje
           {step === 0 && (
             <div>
               <p className="ed-copy" style={{ margin: '0 0 0.9rem', fontSize: '0.9rem' }}>Pick one or more — you can change this later.</p>
-              <div className="grid gap-2.5 sm:grid-cols-2">
+              {source === 'homepage-cta' && <p className="lead-scroll-hint" id="lead-services-hint">Scroll to see all options ↓</p>}
+              <div className={source === 'homepage-cta' ? 'lead-service-scroll' : undefined} role={source === 'homepage-cta' ? 'region' : undefined} aria-label={source === 'homepage-cta' ? 'Project options' : undefined} aria-describedby={source === 'homepage-cta' ? 'lead-services-hint' : undefined} tabIndex={source === 'homepage-cta' ? 0 : undefined}>
+              <div className="grid gap-2.5 sm:grid-cols-2 lead-service-grid">
                 {PROJECT_OPTIONS.map((opt) => {
                   const Icon = opt.icon;
                   const active = services.includes(opt.value);
@@ -195,6 +197,7 @@ export function LeadCaptureForm({ source = 'homepage-cta', eyebrow = 'Free proje
                     </button>
                   );
                 })}
+              </div>
               </div>
             </div>
           )}
