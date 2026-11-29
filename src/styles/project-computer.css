@@ -100,3 +100,7 @@ html[data-motion='paused'] .project-computer__peripheral-lights i{animation:none
 @media(prefers-reduced-motion:reduce){.project-computer__peripheral-lights i{animation:none!important}}
 /* Enlarge the whole scene together so the screen projection and lights stay aligned. */
 .project-computer{width:106%;max-width:550px;margin-left:-3%}
+/* The interior hero uses the same complete, synchronized workstation. */
+.inner-hero-grid > .project-computer{width:100%;max-width:550px;margin:0;justify-self:end}
+@media(max-width:760px){.inner-hero-grid > .project-computer{justify-self:center}}
+.article-spread > .project-computer{width:100%;max-width:550px;margin:0;align-self:center}

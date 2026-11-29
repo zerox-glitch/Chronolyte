@@ -1,3 +1,4 @@
+import { ProjectComputer } from '../components/visual/ProjectComputer';
 import { ReadingLayout } from '../components/editorial/ReadingLayout';
 import { GuideFireCover } from '../components/visual/FireArtwork';
 import { useEffect, useState } from 'react';
@@ -198,7 +199,7 @@ export function BlogPost() {
             </nav>
 
             <article className="guide-story">
-              <div className={`article-spread ${!blog.featured_image ? 'article-spread--text' : ''}`}><header>
+              <div className="article-spread"><header>
                 <span className="ed-chip"><BookOpen className="h-3.5 w-3.5" /> {blog.category}</span>
                 <h1 className="ed-hero__title" style={{ fontSize: 'clamp(2.1rem, 5vw, 4.4rem)', marginTop: '0.8rem' }}>{blog.title}</h1>
                 {blog.excerpt && <p className="ed-lede">{blog.excerpt}</p>}
@@ -211,9 +212,7 @@ export function BlogPost() {
                 </div>
               </header>
 
-              {blog.featured_image && (
-                <figure className="article-cover"><GuideFireCover title={blog.title} /></figure>
-              )}
+              <ProjectComputer page="/blog" />
               </div>
 
               <ReadingLayout docKey={blog.slug}>
